@@ -2,18 +2,12 @@ import {
   Activity,
   ArrowUpRight,
   CheckCircle2,
-  Code2,
-  Cpu,
   ExternalLink,
   GitBranch,
-  Layers,
   Mail,
   MessageSquare,
-  Server,
-  Shield,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { ArchitectureDiagram } from '@/components/ArchitectureDiagram';
 import { Navbar } from '@/components/Navbar';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
@@ -26,26 +20,12 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   HERO_METRICS,
   LIVE_PRODUCTS,
   OPEN_SOURCE_REPOS,
-  STACK_DOMAIN_IDS,
-  type StackDomainId,
 } from '@/data/nvclab';
 import { cn } from '@/lib/utils';
-
-interface StackItemTranslation {
-  name: string;
-  role: string;
-}
-
-const DOMAIN_ICONS: Record<StackDomainId, typeof Cpu> = {
-  backend: Cpu,
-  frontend: Code2,
-  infrastructure: Shield,
-};
 
 export function App() {
   const { t } = useTranslation();
@@ -97,14 +77,14 @@ export function App() {
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
                 <a
-                  href="#architecture"
+                  href="#open-source"
                   className={cn(
                     buttonVariants({ size: 'lg', variant: 'outline' }),
                     'h-10 border-border bg-card/60 px-4 hover:bg-accent',
                   )}
                 >
-                  <Layers className="size-4" aria-hidden="true" />
-                  {t('hero.ctaArchitecture')}
+                  <GitBranch className="size-4" aria-hidden="true" />
+                  {t('hero.ctaOpenSource')}
                 </a>
               </div>
             </div>
@@ -144,6 +124,9 @@ export function App() {
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {LIVE_PRODUCTS.map((product) => {
               const highlights = t(`products.items.${product.id}.highlights`, {
+                returnObjects: true,
+              }) as string[];
+              const tags = t(`products.items.${product.id}.tags`, {
                 returnObjects: true,
               }) as string[];
 
@@ -195,14 +178,13 @@ export function App() {
                     </ul>
 
                     <div className="flex flex-wrap gap-1.5 pt-1">
-                      {product.stack.map((tech) => (
+                      {tags.map((tag) => (
                         <Badge
-                          key={tech}
+                          key={tag}
                           variant="outline"
                           className="border-border/80 bg-background/60 font-mono text-[11px] font-normal text-muted-foreground"
-                          translate="no"
                         >
-                          {tech}
+                          {tag}
                         </Badge>
                       ))}
                     </div>
@@ -225,84 +207,6 @@ export function App() {
                 </Card>
               );
             })}
-          </div>
-        </section>
-
-        <Separator className="mx-auto max-w-6xl bg-border/60" />
-
-        {/* Architecture & Stack */}
-        <section id="architecture" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-wider text-emerald-400">
-              {t('architecture.eyebrow')}
-            </p>
-            <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
-              {t('architecture.title')}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {t('architecture.subtitle')}
-            </p>
-          </div>
-
-          <div className="mt-8">
-            <ArchitectureDiagram />
-          </div>
-
-          <div className="mt-8">
-            <Tabs defaultValue="backend" className="w-full">
-              <TabsList className="grid h-auto w-full grid-cols-1 gap-1 bg-card/80 p-1 sm:grid-cols-3">
-                {STACK_DOMAIN_IDS.map((domainId) => {
-                  const Icon = DOMAIN_ICONS[domainId];
-                  return (
-                    <TabsTrigger key={domainId} value={domainId} className="gap-2 py-2.5 text-sm">
-                      <Icon className="size-4" aria-hidden="true" />
-                      {t(`architecture.domains.${domainId}.label`)}
-                    </TabsTrigger>
-                  );
-                })}
-              </TabsList>
-
-              {STACK_DOMAIN_IDS.map((domainId) => {
-                const items = t(`architecture.domains.${domainId}.items`, {
-                  returnObjects: true,
-                }) as StackItemTranslation[];
-
-                return (
-                  <TabsContent key={domainId} value={domainId} className="mt-4">
-                    <Card className="border-border/80 bg-card/60">
-                      <CardHeader>
-                        <CardTitle className="text-lg">
-                          {t(`architecture.domains.${domainId}.label`)}
-                        </CardTitle>
-                        <CardDescription>
-                          {t(`architecture.domains.${domainId}.summary`)}
-                        </CardDescription>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                          {items.map((item) => (
-                            <div
-                              key={item.name}
-                              className="rounded-lg border border-border/70 bg-background/60 p-3.5"
-                            >
-                              <p
-                                className="font-mono text-sm font-medium text-foreground"
-                                translate="no"
-                              >
-                                {item.name}
-                              </p>
-                              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                                {item.role}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </TabsContent>
-                );
-              })}
-            </Tabs>
           </div>
         </section>
 
@@ -388,12 +292,9 @@ export function App() {
       <footer className="border-t border-border/70 bg-card/30">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Server className="size-4 text-emerald-400" aria-hidden="true" />
-              <span className="font-semibold tracking-tight" translate="no">
-                NvcLab
-              </span>
-            </div>
+            <span className="font-semibold tracking-tight" translate="no">
+              NvcLab
+            </span>
             <p className="text-xs text-muted-foreground">{t('footer.tagline')}</p>
           </div>
 

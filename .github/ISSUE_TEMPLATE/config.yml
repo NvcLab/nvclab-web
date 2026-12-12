@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: NvcLab Product Issues (HubSupports / GameHub)
+    url: https://github.com/NvcLab/nvclab-issues
+    about: Report bugs or request features for HubSupports, GameHub, or other NvcLab products.
+  - name: Security Vulnerability
+    url: https://github.com/NvcLab/nvclab-web/security/advisories/new
+    about: Privately report a security vulnerability in nvclab-web.

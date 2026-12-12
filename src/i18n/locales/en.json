@@ -1,128 +1,75 @@
 {
   "meta": {
-    "title": "NvcLab — Self-Hosted Product Engineering Lab",
-    "description": "Product engineering lab building self-hosted web platforms, ad-free browser games, multi-tenant Telegram ecosystems, and declarative homelab infrastructure."
+    "title": "NvcLab — Independent Product Lab",
+    "description": "Independent product lab building fast, ad-free web platforms, browser games, and Telegram ecosystems."
   },
   "nav": {
     "skipToContent": "Skip to main content",
     "primaryLabel": "Primary navigation",
     "products": "Products",
-    "architecture": "Architecture",
     "openSource": "Open Source",
     "status": "Status",
     "languageLabel": "Switch language"
   },
   "hero": {
-    "statusPill": "All NvcLab production systems operational",
-    "title": "Self-Hosted Product Engineering Lab",
-    "subtitle": "builds and operates resilient web platforms, multi-tenant Telegram ecosystems, ad-free browser games, and declarative homelab infrastructure — engineered end to end from async backends to hardened Distroless containers.",
-    "ctaProducts": "Explore Live Products",
-    "ctaArchitecture": "Inspect Architecture",
+    "statusPill": "All NvcLab services operational",
+    "title": "Fast, Ad-Free Web & Telegram Products",
+    "subtitle": "designs and operates independent web platforms, browser games, and Telegram tools — built for speed, reliability, and a clean user experience without ads or clutter.",
+    "ctaProducts": "Explore Products",
+    "ctaOpenSource": "Open Source",
     "metrics": {
-      "platforms": "Live Production Platforms",
+      "platforms": "Live Platforms",
       "games": "Instant Browser Games",
-      "ports": "Open Public Host Ports",
-      "iac": "Declarative Ansible IaC"
+      "ads": "Ads & Trackers",
+      "uptime": "Status Monitoring"
     }
   },
   "products": {
-    "eyebrow": "Production Systems",
-    "title": "Live Products",
-    "subtitle": "Self-hosted on dedicated infrastructure behind Cloudflare Tunnels, monitored 24/7 with automated backups and strict container isolation.",
-    "statusLive": "Production",
+    "eyebrow": "Live Products",
+    "title": "What We Build",
+    "subtitle": "Production web apps and Telegram tools designed for everyday speed, privacy, and zero friction.",
+    "statusLive": "Live",
     "launch": "Launch {{name}}",
     "items": {
       "hubsupports": {
         "category": "Telegram Ecosystem",
         "tagline": "Multi-Tenant Telegram Support Platform",
-        "description": "Combines automated client support bots, a real-time operator web dashboard, and an integrated Telegram Mini App backed by isolated async workers and per-tenant routing.",
+        "description": "Combines client support bots, a real-time operator web dashboard, and a native Telegram Mini App so teams can handle user requests in one streamlined workspace.",
         "highlights": [
-          "Multi-tenant bot routing with aiogram 3 & webhooks",
-          "Operator web dashboard + native Telegram Mini App",
-          "ARQ background workers with Valkey 9 & PostgreSQL 17",
-          "Zero-downtime blue/green proxy & dedicated Cloudflare Tunnel"
-        ]
+          "Instant ticket routing directly inside Telegram",
+          "Real-time web dashboard for support operators",
+          "Native Telegram Mini App experience",
+          "Isolated workspaces for independent teams"
+        ],
+        "tags": ["Telegram Bots", "Mini App", "Web Dashboard", "Multi-Tenant"]
       },
       "gamehub": {
-        "category": "Real-Time Web",
+        "category": "Browser Gaming",
         "tagline": "Ad-Free Modular Browser Gaming Platform",
-        "description": "A fast, distraction-free gaming platform shipping 14 instant games, real-time WebSocket PvP rooms, cloud save synchronization, and a 4-tier adaptive Canvas & SVG graphics engine.",
+        "description": "A fast, distraction-free gaming platform with 14 instant games, real-time PvP rooms, cloud save synchronization, and smooth adaptive visuals across desktop and mobile.",
         "highlights": [
-          "14 instant games with zero ads and sub-second startup",
-          "Real-time WebSocket PvP matchmaking & state sync",
-          "Rust-compiled native engine module + async Python API",
-          "4-tier adaptive rendering across desktop & mobile GPUs"
-        ]
-      }
-    }
-  },
-  "architecture": {
-    "eyebrow": "Engineering Standards",
-    "title": "Architecture & Core Stack",
-    "subtitle": "Built for predictable operations: immutable digest-pinned images, strict network segmentation, non-root read-only containers, and declarative Ansible playbooks.",
-    "topology": {
-      "eyebrow": "Zero-Port Production Topology",
-      "subtitle": "Every public product runs in an isolated subnet with its own tunnel connector and read-only container filesystem.",
-      "nodes": {
-        "edge": { "title": "Cloudflare Edge", "detail": "TLS 1.3 · WAF · DDoS" },
-        "tunnel": { "title": "Dedicated Tunnel", "detail": "Zero open host ports" },
-        "runtime": { "title": "Hardened Runtime", "detail": "Distroless · read_only · UID 10001" },
-        "data": { "title": "Isolated Data Tier", "detail": "PostgreSQL 17 · Valkey 9 ACLs" },
-        "backups": { "title": "Off-Site Backups", "detail": "Encrypted Restic → R2" }
-      }
-    },
-    "domains": {
-      "backend": {
-        "label": "Backend & Data",
-        "summary": "Async-first APIs, background job pipelines, real-time WebSocket engines, and strictly isolated per-app database roles.",
-        "items": [
-          { "name": "Python & FastAPI", "role": "Async REST & WebSocket application services" },
-          { "name": "async SQLAlchemy 2", "role": "Typed ORM & Alembic schema migrations" },
-          { "name": "PostgreSQL 17 (pgvector)", "role": "Shared cluster with isolated DB roles & subnets" },
-          { "name": "Valkey 9", "role": "Per-service ACL caching & ARQ worker queues" },
-          { "name": "aiogram 3", "role": "Webhook-driven multi-tenant Telegram bots" },
-          { "name": "Go & Rust", "role": "Minimal static servers & high-throughput engine modules" }
-        ]
-      },
-      "frontend": {
-        "label": "Frontend & UX",
-        "summary": "Accessible, dark-first interfaces with zero layout shift, strict TypeScript contracts, and responsive graphics.",
-        "items": [
-          { "name": "React 19 & TypeScript", "role": "Strict typed component architecture" },
-          { "name": "Vite", "role": "Fast ES-module bundling & immutable asset hashing" },
-          { "name": "Tailwind CSS 4", "role": "Design tokens & compositor-friendly styling" },
-          { "name": "shadcn/ui", "role": "Accessible Radix/Base UI primitives" },
-          { "name": "Canvas & SVG", "role": "Multi-tier adaptive 2D rendering engine" },
-          { "name": "Telegram Mini Apps", "role": "Native in-Telegram web experiences" }
-        ]
-      },
-      "infrastructure": {
-        "label": "Infrastructure & Security",
-        "summary": "Declarative single-host production lab engineered with defense-in-depth, zero exposed ports, and verified off-site backups.",
-        "items": [
-          { "name": "Declarative Ansible", "role": "Reproducible host hardening & stack provisioning" },
-          { "name": "Distroless & Non-Root Docker", "role": "read_only: true, cap_drop: [ALL], UID 10001/65532" },
-          { "name": "Cloudflare Tunnels", "role": "Zero public inbound ports with per-app egress" },
-          { "name": "GitHub Actions → GHCR", "role": "Digest-pinned releases, SBOM & SLSA provenance" },
-          { "name": "Restic → Cloudflare R2", "role": "Encrypted daily backups with automated restore checks" },
-          { "name": "Tailscale & Observability", "role": "Private mesh admin portal + Better Stack uptime" }
-        ]
+          "14 instant games with zero ads and fast startup",
+          "Real-time PvP multiplayer rooms with friends",
+          "Cloud saves synced across devices",
+          "Adaptive graphics for both desktop and mobile"
+        ],
+        "tags": ["14 Instant Games", "Real-Time PvP", "Cloud Saves", "Ad-Free"]
       }
     }
   },
   "openSource": {
-    "eyebrow": "Public Engineering",
-    "title": "Open Source & Transparency",
+    "eyebrow": "Community & Feedback",
+    "title": "Open Source & Public Roadmap",
     "viewAll": "View All on GitHub",
-    "inspect": "Inspect Repository",
+    "inspect": "Open Repository",
     "items": {
-      "nvclab-web": "This site — React 19 + shadcn/ui served by a zero-dependency Go binary inside a Distroless non-root container with SBOM & provenance.",
-      "docker-skills": "Modular engineering skills covering BuildKit Dockerfiles, multi-stage Distroless hardening, BuildKit secrets/caching, and OCI CI/CD.",
-      "nvclab-issues": "Unified public issue tracker, roadmap, bug reports, and game ideas across HubSupports, GameHub, and NvcLab infrastructure."
+      "nvclab-issues": "Public issue tracker for bug reports, feature requests, and new GameHub game ideas across all NvcLab products.",
+      "nvclab-web": "Open-source homepage for nvclab.com built with React, TypeScript, and shadcn/ui.",
+      "docker-skills": "Public collection of engineering guides and best practices for modern container workflows."
     }
   },
   "footer": {
-    "tagline": "Self-hosted product engineering lab. Running on hardened Distroless containers.",
+    "tagline": "Independent product lab building clean web platforms and Telegram tools.",
     "status": "Status",
     "supportBot": "Support Bot"
   }
