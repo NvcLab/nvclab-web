@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#09090B" />
-  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#27272A" stroke-width="2" />
-  <path d="M18 46V18L36 46V18" stroke="#FAFAFA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M46 18V38.5C46 42.6421 42.6421 46 38.5 46" stroke="#10B981" stroke-width="4.5" stroke-linecap="round" />
-  <circle cx="46" cy="18" r="3.5" fill="#10B981" />
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">NvcLab</title>
+  <rect width="1024" height="1024" rx="192" fill="#101012"/>
+  <g id="monogram" fill="#F4F3F0" transform="translate(169.012690 390) scale(0.85)">
+    <polygon points="0,0 56,0 129.900834,128 129.900834,0 185.900834,0 185.900834,240 129.900834,240 56,112 56,240 0,240"/>
+    <polygon transform="translate(217.900834 0)" points="0,0 138.564065,240 194.564065,240 333.128129,0 268.464899,0 166.564065,176.497423 64.66323,0"/>
+    <polygon transform="translate(583.028964 0)" points="48,0 224,0 224,56 80.331615,56 56,98.143594 56,141.856406 80.331615,184 224,184 224,240 48,240 0,156.861561 0,83.138439"/>
+  </g>
 </svg>

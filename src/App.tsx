@@ -32,12 +32,24 @@ export function App() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
+      {/* Layered atmospheric background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      >
+        <div className="ambient-orb-a absolute -left-32 -top-40 h-[36rem] w-[36rem] rounded-full bg-emerald-500/[0.11] blur-[120px]" />
+        <div className="ambient-orb-b absolute -right-24 top-20 h-[32rem] w-[32rem] rounded-full bg-indigo-500/[0.11] blur-[130px]" />
+        <div className="absolute bottom-[-12rem] left-1/3 h-[28rem] w-[42rem] rounded-full bg-teal-500/[0.07] blur-[140px]" />
+        <div className="bg-site-grid absolute inset-0" />
+        <div className="bg-site-noise absolute inset-0 opacity-[0.035]" />
+      </div>
+
       <Navbar />
 
       <main id="main-content">
         {/* Hero */}
-        <section className="bg-engineering-grid relative border-b border-border/70">
+        <section className="relative border-b border-border/60">
           <div className="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pb-24 sm:pt-24 lg:px-8">
             <div className="max-w-3xl">
               <a
@@ -130,12 +142,28 @@ export function App() {
                 returnObjects: true,
               }) as string[];
 
+              const isIndigo = product.accent === 'indigo';
+
               return (
                 <Card
                   key={product.id}
-                  className="flex flex-col border-border/80 bg-card/70 transition-colors hover:border-emerald-500/40"
+                  className={cn(
+                    'group relative flex flex-col overflow-hidden border-border/75 bg-card/55 backdrop-blur-md transition-all duration-300',
+                    isIndigo
+                      ? 'hover:border-indigo-500/45 hover:shadow-[0_0_40px_-15px_rgba(99,102,241,0.35)]'
+                      : 'hover:border-emerald-500/45 hover:shadow-[0_0_40px_-15px_rgba(16,185,129,0.3)]',
+                  )}
                 >
-                  <CardHeader>
+                  <div
+                    aria-hidden="true"
+                    className={cn(
+                      'pointer-events-none absolute inset-x-0 top-0 h-28 opacity-70 transition-opacity duration-300 group-hover:opacity-100',
+                      isIndigo
+                        ? 'bg-gradient-to-b from-indigo-500/12 via-indigo-500/[0.03] to-transparent'
+                        : 'bg-gradient-to-b from-emerald-500/12 via-emerald-500/[0.03] to-transparent',
+                    )}
+                  />
+                  <CardHeader className="relative">
                     <div className="flex items-center justify-between gap-2">
                       <Badge
                         variant="secondary"
@@ -149,12 +177,25 @@ export function App() {
                       </span>
                     </div>
 
-                    <CardTitle className="mt-3 text-2xl font-semibold tracking-tight" translate="no">
-                      {product.name}
-                    </CardTitle>
-                    <CardDescription className="text-sm font-medium text-foreground/80">
-                      {t(`products.items.${product.id}.tagline`)}
-                    </CardDescription>
+                    <div className="mt-4 flex items-center gap-3.5">
+                      <div className="size-12 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-[#101012] shadow-md">
+                        <img
+                          src={product.avatar}
+                          alt={`${product.name} logo`}
+                          width={48}
+                          height={48}
+                          className="size-full object-cover"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <CardTitle className="text-2xl font-semibold tracking-tight" translate="no">
+                          {product.name}
+                        </CardTitle>
+                        <CardDescription className="mt-0.5 text-sm font-medium text-foreground/80">
+                          {t(`products.items.${product.id}.tagline`)}
+                        </CardDescription>
+                      </div>
+                    </div>
                   </CardHeader>
 
                   <CardContent className="flex-1 space-y-5">
@@ -241,7 +282,7 @@ export function App() {
             {OPEN_SOURCE_REPOS.map((repo) => (
               <Card
                 key={repo.fullName}
-                className="flex flex-col border-border/80 bg-card/60 transition-colors hover:border-emerald-500/40"
+                className="flex flex-col border-border/75 bg-card/55 backdrop-blur-md transition-colors hover:border-emerald-500/40"
               >
                 <CardHeader>
                   <div className="flex items-center gap-2 text-muted-foreground">
@@ -289,13 +330,24 @@ export function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-border/70 bg-card/30">
+      <footer className="border-t border-border/60 bg-card/30 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-          <div className="space-y-1">
-            <span className="font-semibold tracking-tight" translate="no">
-              NvcLab
+          <div className="flex items-center gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/15 bg-[#101012]">
+              <img
+                src="/brand/nvclab.svg"
+                alt="NvcLab"
+                width={36}
+                height={36}
+                className="size-full object-cover"
+              />
             </span>
-            <p className="text-xs text-muted-foreground">{t('footer.tagline')}</p>
+            <div className="space-y-0.5">
+              <span className="font-semibold tracking-tight" translate="no">
+                NvcLab
+              </span>
+              <p className="text-xs text-muted-foreground">{t('footer.tagline')}</p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">

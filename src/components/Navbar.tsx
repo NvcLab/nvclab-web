@@ -27,29 +27,14 @@ export function Navbar() {
           className="group inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           translate="no"
         >
-          <span className="flex size-8 items-center justify-center rounded-lg border border-border bg-card transition-colors group-hover:border-emerald-500/50">
-            <svg
-              viewBox="0 0 64 64"
-              width="20"
-              height="20"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M14 48V16L36 48V16"
-                stroke="currentColor"
-                strokeWidth="5.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M50 16V39C50 43.9706 45.9706 48 41 48"
-                stroke="#10B981"
-                strokeWidth="5.5"
-                strokeLinecap="round"
-              />
-              <circle cx="50" cy="16" r="4" fill="#10B981" />
-            </svg>
+          <span className="flex size-8 items-center justify-center overflow-hidden rounded-lg border border-white/15 bg-[#101012] shadow-sm transition-colors group-hover:border-emerald-500/60">
+            <img
+              src="/brand/nvclab.svg"
+              alt="NvcLab"
+              width={32}
+              height={32}
+              className="size-full object-cover"
+            />
           </span>
           <span className="text-base font-semibold tracking-tight text-foreground">
             NvcLab

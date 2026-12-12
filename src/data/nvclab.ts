@@ -6,6 +6,8 @@ export interface ProductMeta {
   name: string;
   url: string;
   displayHost: string;
+  avatar: string;
+  accent: 'emerald' | 'indigo';
 }
 
 export interface OpenSourceRepoMeta {
@@ -29,12 +31,16 @@ export const LIVE_PRODUCTS: ProductMeta[] = [
     name: 'HubSupports',
     url: 'https://hs.nvclab.com/miniapp/',
     displayHost: 'hs.nvclab.com',
+    avatar: '/brand/hubsupports.svg',
+    accent: 'emerald',
   },
   {
     id: 'gamehub',
     name: 'GameHub',
     url: 'https://gamehub.nvclab.com',
     displayHost: 'gamehub.nvclab.com',
+    avatar: '/brand/gamehub.svg',
+    accent: 'indigo',
   },
 ];
 
