@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "title": "NvcLab — Инженерная лаборатория self-hosted продуктов",
+    "description": "Инженерная лаборатория, создающая self-hosted веб-платформы, браузерные игры без рекламы, мультитенантные Telegram-экосистемы и декларативную серверную инфраструктуру."
+  },
+  "nav": {
+    "skipToContent": "Перейти к основному содержимому",
+    "primaryLabel": "Основная навигация",
+    "products": "Продукты",
+    "architecture": "Архитектура",
+    "openSource": "Open Source",
+    "status": "Статус",
+    "languageLabel": "Переключить язык"
+  },
+  "hero": {
+    "statusPill": "Все продакшн-системы NvcLab работают штатно",
+    "title": "Инженерная лаборатория self-hosted продуктов",
+    "subtitle": "проектирует и эксплуатирует отказоустойчивые веб-платформы, мультитенантные Telegram-экосистемы, браузерные игры без рекламы и декларативную инфраструктуру — от асинхронного бэкенда до изолированных Distroless-контейнеров.",
+    "ctaProducts": "Смотреть продукты",
+    "ctaArchitecture": "Изучить архитектуру",
+    "metrics": {
+      "platforms": "Платформы в продакшне",
+      "games": "Мгновенных браузерных игр",
+      "ports": "Открытых портов наружу",
+      "iac": "Декларативный Ansible IaC"
+    }
+  },
+  "products": {
+    "eyebrow": "Продакшн-системы",
+    "title": "Работающие продукты",
+    "subtitle": "Развёрнуты на собственной инфраструктуре за Cloudflare Tunnels с круглосуточным мониторингом, шифрованными бэкапами и строгой изоляцией контейнеров.",
+    "statusLive": "В продакшне",
+    "launch": "Открыть {{name}}",
+    "items": {
+      "hubsupports": {
+        "category": "Telegram-экосистема",
+        "tagline": "Мультитенантная платформа поддержки в Telegram",
+        "description": "Объединяет клиентских ботов поддержки, веб-панель операторов в реальном времени и встроенное Telegram Mini App поверх изолированных асинхронных воркеров.",
+        "highlights": [
+          "Мультитенантная маршрутизация ботов на aiogram 3 и webhooks",
+          "Веб-панель операторов + нативное Telegram Mini App",
+          "Фоновые воркеры ARQ на связке Valkey 9 и PostgreSQL 17",
+          "Blue/green прокси без простоя и выделенный Cloudflare Tunnel"
+        ]
+      },
+      "gamehub": {
+        "category": "Real-Time Web",
+        "tagline": "Модульная игровая веб-платформа без рекламы",
+        "description": "Быстрая браузерная платформа с 14 мгновенными играми, PvP-комнатами по WebSocket в реальном времени, облачными сохранениями и 4-уровневым адаптивным движком Canvas и SVG.",
+        "highlights": [
+          "14 мгновенных игр без рекламы с запуском меньше чем за секунду",
+          "PvP-матчмейкинг и синхронизация состояния по WebSocket",
+          "Нативный игровой модуль на Rust + асинхронный Python API",
+          "4-уровневый адаптивный рендеринг под десктоп и мобильные GPU"
+        ]
+      }
+    }
+  },
+  "architecture": {
+    "eyebrow": "Инженерные стандарты",
+    "title": "Архитектура и стек",
+    "subtitle": "Спроектировано для предсказуемой эксплуатации: иммутабельные образы с фиксацией по SHA-256, сетевая изоляция, non-root контейнеры с read-only ФС и декларативный Ansible.",
+    "topology": {
+      "eyebrow": "Топология без открытых портов",
+      "subtitle": "Каждый публичный сервис работает в отдельной подсети со своим туннелем и файловой системой только для чтения.",
+      "nodes": {
+        "edge": { "title": "Cloudflare Edge", "detail": "TLS 1.3 · WAF · DDoS" },
+        "tunnel": { "title": "Выделенный туннель", "detail": "Ноль открытых портов" },
+        "runtime": { "title": "Усиленный рантайм", "detail": "Distroless · read_only · UID 10001" },
+        "data": { "title": "Изоляция данных", "detail": "PostgreSQL 17 · Valkey 9 ACL" },
+        "backups": { "title": "Внешние бэкапы", "detail": "Шифрованный Restic → R2" }
+      }
+    },
+    "domains": {
+      "backend": {
+        "label": "Бэкенд и данные",
+        "summary": "Асинхронные API, очереди фоновых задач, WebSocket-движки и строго разделённые роли баз данных для каждого сервиса.",
+        "items": [
+          { "name": "Python & FastAPI", "role": "Асинхронные REST и WebSocket-сервисы" },
+          { "name": "async SQLAlchemy 2", "role": "Типизированная ORM и миграции Alembic" },
+          { "name": "PostgreSQL 17 (pgvector)", "role": "Общий кластер с изолированными ролями и подсетями" },
+          { "name": "Valkey 9", "role": "Кэширование с ACL на сервис и очереди ARQ" },
+          { "name": "aiogram 3", "role": "Мультитенантные Telegram-боты на webhooks" },
+          { "name": "Go & Rust", "role": "Минимальные статические серверы и быстрые движки" }
+        ]
+      },
+      "frontend": {
+        "label": "Фронтенд и UX",
+        "summary": "Доступные интерфейсы в тёмной теме без скачков вёрстки, строгая типизация TypeScript и отзывчивая графика.",
+        "items": [
+          { "name": "React 19 & TypeScript", "role": "Строгая компонентная архитектура" },
+          { "name": "Vite", "role": "Быстрая сборка и хэширование ассетов" },
+          { "name": "Tailwind CSS 4", "role": "Дизайн-токены и производительная стилизация" },
+          { "name": "shadcn/ui", "role": "Доступные UI-примитивы на базе Radix / Base UI" },
+          { "name": "Canvas & SVG", "role": "Адаптивный 4-уровневый 2D-рендеринг" },
+          { "name": "Telegram Mini Apps", "role": "Нативные веб-интерфейсы внутри Telegram" }
+        ]
+      },
+      "infrastructure": {
+        "label": "Инфраструктура и безопасность",
+        "summary": "Декларативная продакшн-лаборатория с эшелонированной защитой, нулём открытых портов и автоматической проверкой восстановления бэкапов.",
+        "items": [
+          { "name": "Declarative Ansible", "role": "Воспроизводимый харденинг хоста и деплой стеков" },
+          { "name": "Distroless & Non-Root Docker", "role": "read_only: true, cap_drop: [ALL], UID 10001/65532" },
+          { "name": "Cloudflare Tunnels", "role": "Ноль входящих портов и изолированный egress" },
+          { "name": "GitHub Actions → GHCR", "role": "Релизы по SHA-256, SBOM и SLSA provenance" },
+          { "name": "Restic → Cloudflare R2", "role": "Ежедневные шифрованные бэкапы с проверкой restore" },
+          { "name": "Tailscale & Observability", "role": "Приватная mesh-админка и мониторинг Better Stack" }
+        ]
+      }
+    }
+  },
+  "openSource": {
+    "eyebrow": "Публичная инженерия",
+    "title": "Open Source и открытость",
+    "viewAll": "Все репозитории на GitHub",
+    "inspect": "Открыть репозиторий",
+    "items": {
+      "nvclab-web": "Этот сайт — React 19 + shadcn/ui, раздаваемый Go-бинарником без зависимостей внутри Distroless non-root контейнера с SBOM и provenance.",
+      "docker-skills": "Модульные инженерные гайды по BuildKit Dockerfile, multi-stage Distroless харденингу, кэшированию и OCI CI/CD.",
+      "nvclab-issues": "Единый публичный трекер задач, багов, roadmap и идей для HubSupports, GameHub и инфраструктуры NvcLab."
+    }
+  },
+  "footer": {
+    "tagline": "Инженерная лаборатория self-hosted продуктов. Работает на изолированных Distroless-контейнерах.",
+    "status": "Статус",
+    "supportBot": "Бот поддержки"
+  }
+}
