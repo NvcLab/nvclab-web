@@ -50,13 +50,25 @@ func main() {
 		_, _ = w.Write([]byte(`{"status":"ok","service":"nvclab-web"}`))
 	})
 
+	mux.HandleFunc("/.well-known/ard.json", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet && r.Method != http.MethodHead {
+			http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+			return
+		}
+		setSecurityHeaders(w, r)
+		w.Header().Set("Content-Type", "application/json; charset=utf-8")
+		w.Header().Set("Cache-Control", "public, max-age=3600")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write([]byte(`{"$schema":"https://raw.githubusercontent.com/ards-project/ard-spec/main/spec/schemas/ard.schema.json","entries":[]}`))
+	})
+
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
 			http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 			return
 		}
 
-		setSecurityHeaders(w)
+		setSecurityHeaders(w, r)
 
 		cleanPath := strings.TrimPrefix(path.Clean("/"+r.URL.Path), "/")
 		if cleanPath == "" {
@@ -114,13 +126,20 @@ func serveIndex(w http.ResponseWriter, r *http.Request, absRoot string) {
 	http.ServeFile(w, r, filepath.Join(absRoot, "index.html"))
 }
 
-func setSecurityHeaders(w http.ResponseWriter) {
+func setSecurityHeaders(w http.ResponseWriter, r *http.Request) {
 	h := w.Header()
 	h.Set("X-Content-Type-Options", "nosniff")
 	h.Set("X-Frame-Options", "DENY")
 	h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
 	h.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
-	h.Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'")
+	h.Set("Cross-Origin-Opener-Policy", "same-origin")
+	isHTTPS := r.TLS != nil || strings.EqualFold(strings.TrimSpace(strings.Split(r.Header.Get("X-Forwarded-Proto"), ",")[0]), "https")
+	csp := "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types default"
+	if isHTTPS {
+		h.Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+		csp += "; upgrade-insecure-requests"
+	}
+	h.Set("Content-Security-Policy", csp)
 }
 
 func envOrDefault(key, fallback string) string {
