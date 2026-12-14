@@ -1,5 +1,5 @@
 export type ProductKey = 'hubsupports' | 'gamehub';
-export type OpenSourceRepoKey = 'nvclab-issues' | 'nvclab-web' | 'docker-skills';
+export type OpenSourceRepoKey = 'idwick' | 'nvclab-issues' | 'nvclab-web' | 'docker-skills';
 
 export interface ProductMeta {
   id: ProductKey;
@@ -45,6 +45,13 @@ export const LIVE_PRODUCTS: ProductMeta[] = [
 ];
 
 export const OPEN_SOURCE_REPOS: OpenSourceRepoMeta[] = [
+  {
+    key: 'idwick',
+    name: 'idwick',
+    fullName: 'NVCLab/idwick',
+    url: 'https://github.com/NVCLab/idwick',
+    tags: ['Rust', 'OIDC', 'Headless', 'MPL-2.0'],
+  },
   {
     key: 'nvclab-issues',
     name: 'nvclab-issues',

@@ -63,6 +63,7 @@
     "viewAll": "Все репозитории на GitHub",
     "inspect": "Открыть репозиторий",
     "items": {
+      "idwick": "Лёгкий headless-first OpenID Connect (OIDC) Identity Provider на Rust с опциональным SPA-интерфейсом (v0.x WIP).",
       "nvclab-issues": "Единый публичный трекер для баг-репортов, предложений по улучшению и новых идей игр для всех продуктов NvcLab.",
       "nvclab-web": "Открытый исходный код главной страницы nvclab.com на React, TypeScript и shadcn/ui.",
       "docker-skills": "Публичная подборка инженерных гайдов и лучших практик по современным контейнерным процессам."

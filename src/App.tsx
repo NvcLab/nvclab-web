@@ -278,7 +278,7 @@ export function App() {
             </a>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {OPEN_SOURCE_REPOS.map((repo) => (
               <Card
                 key={repo.fullName}
