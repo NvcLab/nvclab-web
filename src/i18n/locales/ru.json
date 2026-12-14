@@ -18,7 +18,7 @@
     "ctaProducts": "Смотреть продукты",
     "ctaOpenSource": "Open Source",
     "metrics": {
-      "platforms": "Работающих платформы",
+      "platforms": "Продукта и платформы",
       "games": "Мгновенных игр в браузере",
       "ads": "Рекламы и трекеров",
       "uptime": "Мониторинг статуса"
@@ -29,6 +29,7 @@
     "title": "Что мы создаём",
     "subtitle": "Живые веб-приложения и сервисы для Telegram, созданные для быстрой и комфортной работы без лишних барьеров.",
     "statusLive": "Работает",
+    "statusWip": "v0.x В разработке",
     "launch": "Открыть {{name}}",
     "items": {
       "hubsupports": {
@@ -54,6 +55,18 @@
           "Адаптивная графика для десктопа и мобильных экранов"
         ],
         "tags": ["14 игр", "PvP онлайн", "Облачные сохранения", "Без рекламы"]
+      },
+      "idwick": {
+        "category": "Идентичность и OIDC",
+        "tagline": "Лёгкий Headless-First OIDC Identity Provider",
+        "description": "Self-hosted OpenID Connect 1.0 / OAuth 2.1 Identity Provider на Rust (~25–35 МБ RAM) без самописной криптографии и с опциональным встроенным SPA-интерфейсом.",
+        "highlights": [
+          "Headless OpenAPI 3.1 + опциональный встроенный React SPA",
+          "EdDSA (Ed25519) JWKS с ротацией ключей без простоя",
+          "Обязательный PKCE S256 и защита от повтора refresh-токенов",
+          "Изолированный Docker Compose и ноль скрытой телеметрии"
+        ],
+        "tags": ["Rust", "OIDC 1.0", "Self-Hosted", "MPL-2.0"]
       }
     }
   },

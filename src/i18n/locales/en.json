@@ -18,7 +18,7 @@
     "ctaProducts": "Explore Products",
     "ctaOpenSource": "Open Source",
     "metrics": {
-      "platforms": "Live Platforms",
+      "platforms": "Products & Platforms",
       "games": "Instant Browser Games",
       "ads": "Ads & Trackers",
       "uptime": "Status Monitoring"
@@ -29,6 +29,7 @@
     "title": "What We Build",
     "subtitle": "Production web apps and Telegram tools designed for everyday speed, privacy, and zero friction.",
     "statusLive": "Live",
+    "statusWip": "v0.x WIP",
     "launch": "Launch {{name}}",
     "items": {
       "hubsupports": {
@@ -54,6 +55,18 @@
           "Adaptive graphics for both desktop and mobile"
         ],
         "tags": ["14 Instant Games", "Real-Time PvP", "Cloud Saves", "Ad-Free"]
+      },
+      "idwick": {
+        "category": "Identity & OIDC",
+        "tagline": "Lightweight Headless-First OIDC Identity Provider",
+        "description": "A self-hosted OpenID Connect 1.0 / OAuth 2.1 Identity Provider written in Rust (~25–35 MB RAM), featuring zero custom cryptography and an optional bundled SPA UI.",
+        "highlights": [
+          "Headless OpenAPI 3.1 + optional bundled React SPA",
+          "EdDSA (Ed25519) JWKS with zero-downtime key rotation",
+          "Mandatory PKCE S256 and refresh token reuse detection",
+          "Isolated Docker Compose stack with zero telemetry"
+        ],
+        "tags": ["Rust", "OIDC 1.0", "Self-Hosted", "MPL-2.0"]
       }
     }
   },

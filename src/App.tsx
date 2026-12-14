@@ -133,7 +133,7 @@ export function App() {
             <p className="max-w-md text-sm text-muted-foreground">{t('products.subtitle')}</p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {LIVE_PRODUCTS.map((product) => {
               const highlights = t(`products.items.${product.id}.highlights`, {
                 returnObjects: true,
@@ -143,6 +143,8 @@ export function App() {
               }) as string[];
 
               const isIndigo = product.accent === 'indigo';
+              const isAmber = product.accent === 'amber';
+              const isWip = product.status === 'wip';
 
               return (
                 <Card
@@ -151,7 +153,9 @@ export function App() {
                     'group relative flex flex-col overflow-hidden border-border/75 bg-card/55 backdrop-blur-md transition-all duration-300',
                     isIndigo
                       ? 'hover:border-indigo-500/45 hover:shadow-[0_0_40px_-15px_rgba(99,102,241,0.35)]'
-                      : 'hover:border-emerald-500/45 hover:shadow-[0_0_40px_-15px_rgba(16,185,129,0.3)]',
+                      : isAmber
+                        ? 'hover:border-amber-500/45 hover:shadow-[0_0_40px_-15px_rgba(249,179,28,0.32)]'
+                        : 'hover:border-emerald-500/45 hover:shadow-[0_0_40px_-15px_rgba(16,185,129,0.3)]',
                   )}
                 >
                   <div
@@ -160,7 +164,9 @@ export function App() {
                       'pointer-events-none absolute inset-x-0 top-0 h-28 opacity-70 transition-opacity duration-300 group-hover:opacity-100',
                       isIndigo
                         ? 'bg-gradient-to-b from-indigo-500/12 via-indigo-500/[0.03] to-transparent'
-                        : 'bg-gradient-to-b from-emerald-500/12 via-emerald-500/[0.03] to-transparent',
+                        : isAmber
+                          ? 'bg-gradient-to-b from-amber-500/14 via-orange-500/[0.04] to-transparent'
+                          : 'bg-gradient-to-b from-emerald-500/12 via-emerald-500/[0.03] to-transparent',
                     )}
                   />
                   <CardHeader className="relative">
@@ -171,20 +177,39 @@ export function App() {
                       >
                         {t(`products.items.${product.id}.category`)}
                       </Badge>
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-400">
-                        <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                        {t('products.statusLive')}
+                      <span
+                        className={cn(
+                          'inline-flex items-center gap-1.5 font-mono text-xs',
+                          isWip ? 'text-amber-400' : 'text-emerald-400',
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            'size-1.5 rounded-full',
+                            isWip ? 'bg-amber-400' : 'bg-emerald-400',
+                          )}
+                          aria-hidden="true"
+                        />
+                        {isWip ? t('products.statusWip') : t('products.statusLive')}
                       </span>
                     </div>
 
                     <div className="mt-4 flex items-center gap-3.5">
-                      <div className="size-12 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-[#101012] shadow-md">
+                      <div
+                        className={cn(
+                          'size-12 shrink-0 overflow-hidden rounded-xl border border-white/15 shadow-md',
+                          isAmber ? 'bg-[#0F172A] p-1.5' : 'bg-[#101012]',
+                        )}
+                      >
                         <img
                           src={product.avatar}
                           alt={`${product.name} logo`}
                           width={48}
                           height={48}
-                          className="size-full object-cover"
+                          className={cn(
+                            'size-full',
+                            isAmber ? 'object-contain' : 'object-cover',
+                          )}
                         />
                       </div>
                       <div className="min-w-0">
@@ -210,7 +235,10 @@ export function App() {
                           className="flex items-start gap-2.5 text-sm text-foreground/90"
                         >
                           <CheckCircle2
-                            className="mt-0.5 size-4 shrink-0 text-emerald-400"
+                            className={cn(
+                              'mt-0.5 size-4 shrink-0',
+                              isAmber ? 'text-amber-400' : 'text-emerald-400',
+                            )}
                             aria-hidden="true"
                           />
                           <span>{highlight}</span>

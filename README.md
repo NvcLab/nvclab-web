@@ -22,7 +22,8 @@
 | Product | Description | Live URL |
 | :--- | :--- | :--- |
 | **HubSupports** | Multi-tenant Telegram support platform with bots, operator web dashboard, and Mini App | [hs.nvclab.com](https://hs.nvclab.com) |
-| **GameHub** | Ad-free browser gaming platform with 14 instant games, real-time PvP, and cloud saves | [gh.nvclab.com](https://gh.nvclab.com) |
+| **GameHub** | Ad-free browser gaming platform with 14 instant games, real-time PvP, and cloud saves | [gamehub.nvclab.com](https://gamehub.nvclab.com) |
+| **idwick** | Lightweight, headless-first OpenID Connect (OIDC) Identity Provider written in Rust (`v0.x WIP`) | [idwick.nvclab.com](https://idwick.nvclab.com) |
 
 ---
 
