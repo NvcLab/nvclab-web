@@ -21,6 +21,9 @@ import {
 import type { ProductMeta } from '@/data/nvclab';
 import { cn } from '@/lib/utils';
 
+const SURFACE_CARD =
+  'bg-linear-to-b from-card/90 to-background/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.075),0_14px_36px_-18px_rgba(0,0,0,0.75)]';
+
 const FADE_UP = {
   initial: { opacity: 0, y: 12 },
   whileInView: { opacity: 1, y: 0 },
@@ -80,14 +83,13 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip text-foreground">
-        {/* Full-page layered atmospheric background */}
+        {/* Full-page layered atmospheric background (pure Tailwind CSS 4) */}
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
         >
-          <div className="bg-aurora-nvclab absolute inset-0" />
-          <div className="bg-site-grid absolute inset-0" />
-          <div className="bg-site-noise absolute inset-0 opacity-[0.035]" />
+          <div className="absolute inset-0 bg-[radial-gradient(62%_50%_at_16%_0%,rgba(16,185,129,0.22),transparent_68%),radial-gradient(54%_46%_at_88%_20%,rgba(99,102,241,0.18),transparent_70%),radial-gradient(58%_46%_at_50%_85%,rgba(20,184,166,0.14),transparent_74%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_90%_75%_at_50%_30%,#000_30%,transparent_100%)]" />
         </div>
 
         <div className="relative z-10">
@@ -126,7 +128,7 @@ export function App() {
                     />
                   </a>
 
-                  <h1 className="mt-6 bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-balance text-4xl font-semibold tracking-tight text-transparent sm:text-5xl lg:text-6xl">
+                  <h1 className="mt-6 bg-linear-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-balance text-4xl font-semibold tracking-tight text-transparent sm:text-5xl lg:text-6xl">
                     {t('hero.title')}
                   </h1>
 
@@ -165,7 +167,10 @@ export function App() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                  className="surface-card mt-14 grid grid-cols-2 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.08] sm:grid-cols-4 sm:divide-x sm:divide-y-0"
+                  className={cn(
+                    SURFACE_CARD,
+                    'mt-14 grid grid-cols-2 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.08] sm:grid-cols-4 sm:divide-x sm:divide-y-0',
+                  )}
                 >
                   {HERO_METRICS.map((metric) => (
                     <div
@@ -188,7 +193,7 @@ export function App() {
             {/* Live Products — Asymmetric Bento Showcase */}
             <section
               id="products"
-              className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+              className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
             >
               <motion.div
                 {...FADE_UP}
@@ -239,7 +244,8 @@ export function App() {
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       className={cn(
-                        'surface-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] transition-[border-color,box-shadow,background-color] duration-300',
+                        SURFACE_CARD,
+                        'group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] transition-[border-color,box-shadow,background-color] duration-300',
                         style.borderHover,
                         colSpanClass,
                       )}
@@ -248,14 +254,14 @@ export function App() {
                       <div
                         aria-hidden="true"
                         className={cn(
-                          'pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r opacity-60 transition-opacity duration-300 group-hover:opacity-100',
+                          'pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r opacity-60 transition-opacity duration-300 group-hover:opacity-100',
                           style.topLine,
                         )}
                       />
                       <div
                         aria-hidden="true"
                         className={cn(
-                          'pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b opacity-65 transition-opacity duration-300 group-hover:opacity-100',
+                          'pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b opacity-65 transition-opacity duration-300 group-hover:opacity-100',
                           style.glow,
                         )}
                       />
@@ -396,7 +402,7 @@ export function App() {
             {/* Open Source */}
             <section
               id="open-source"
-              className="border-t border-border/60 bg-white/[0.01]"
+              className="scroll-mt-24 border-t border-border/60 bg-white/[0.01]"
             >
               <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
                 <motion.div
@@ -437,7 +443,10 @@ export function App() {
                         delay: index * 0.05,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="surface-card group flex flex-col justify-between rounded-2xl border border-white/[0.08] p-5 transition-[border-color,box-shadow,background-color] duration-250 hover:border-emerald-500/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className={cn(
+                        SURFACE_CARD,
+                        'group flex flex-col justify-between rounded-2xl border border-white/[0.08] p-5 transition-[border-color,box-shadow,background-color] duration-250 hover:border-emerald-500/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                      )}
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
