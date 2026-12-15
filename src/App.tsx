@@ -22,9 +22,9 @@ import type { ProductMeta } from '@/data/nvclab';
 import { cn } from '@/lib/utils';
 
 const FADE_UP = {
-  initial: { opacity: 0, y: 14 },
+  initial: { opacity: 0, y: 12 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-60px' },
+  viewport: { once: true, amount: 0.12 },
   transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
 };
 
@@ -80,11 +80,15 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
-        {/* Subtle top radial wash */}
+        {/* Full-page layered atmospheric background */}
         <div
           aria-hidden="true"
-          className="hero-top-glow pointer-events-none fixed inset-x-0 top-0 -z-10 h-[36rem]"
-        />
+          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        >
+          <div className="bg-aurora-nvclab absolute inset-0" />
+          <div className="bg-site-grid absolute inset-0" />
+          <div className="bg-site-noise absolute inset-0 opacity-[0.03]" />
+        </div>
 
         <Navbar />
 
@@ -94,7 +98,7 @@ export function App() {
               {/* Interactive KokonutUI DotField behind Hero */}
               <div
                 aria-hidden="true"
-                className="dot-field-mask pointer-events-none absolute inset-0 -z-10 opacity-45"
+                className="dot-field-mask pointer-events-none absolute inset-0 -z-10 opacity-60"
               >
                 <DotField
                   className="size-full bg-transparent"
@@ -233,16 +237,16 @@ export function App() {
                   return (
                     <motion.article
                       key={product.id}
-                      initial={{ opacity: 0, y: 16 }}
+                      initial={{ opacity: 0, y: 14 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: '-50px' }}
+                      viewport={{ once: true, amount: 0.12 }}
                       transition={{
-                        duration: 0.45,
+                        duration: 0.42,
                         delay: index * 0.06,
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       className={cn(
-                        'surface-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] transition-all duration-300 hover:-translate-y-0.5',
+                        'surface-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] transition-[border-color,box-shadow,background-color] duration-300',
                         style.borderHover,
                         colSpanClass,
                       )}
@@ -434,13 +438,13 @@ export function App() {
                       rel="noreferrer"
                       initial={{ opacity: 0, y: 12 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: '-40px' }}
+                      viewport={{ once: true, amount: 0.12 }}
                       transition={{
                         duration: 0.4,
                         delay: index * 0.05,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="surface-card group flex flex-col justify-between rounded-2xl border border-white/[0.08] p-5 transition-all duration-250 hover:-translate-y-0.5 hover:border-emerald-500/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="surface-card group flex flex-col justify-between rounded-2xl border border-white/[0.08] p-5 transition-[border-color,box-shadow,background-color] duration-250 hover:border-emerald-500/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">

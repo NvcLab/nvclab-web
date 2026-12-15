@@ -38,23 +38,23 @@
 
 :root,
 .dark {
-    --background: oklch(0.098 0.004 285);
+    --background: oklch(0.105 0.006 275);
     --foreground: oklch(0.975 0.002 285);
-    --card: oklch(0.135 0.005 285);
+    --card: oklch(0.145 0.007 275);
     --card-foreground: oklch(0.975 0.002 285);
-    --popover: oklch(0.135 0.005 285);
+    --popover: oklch(0.145 0.007 275);
     --popover-foreground: oklch(0.975 0.002 285);
     --primary: oklch(0.975 0.002 285);
     --primary-foreground: oklch(0.13 0.004 285);
-    --secondary: oklch(0.19 0.006 285);
+    --secondary: oklch(0.2 0.008 275);
     --secondary-foreground: oklch(0.975 0.002 285);
-    --muted: oklch(0.19 0.006 285);
-    --muted-foreground: oklch(0.67 0.01 285);
-    --accent: oklch(0.21 0.008 285);
+    --muted: oklch(0.2 0.008 275);
+    --muted-foreground: oklch(0.69 0.01 275);
+    --accent: oklch(0.22 0.01 275);
     --accent-foreground: oklch(0.975 0.002 285);
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 8.5%);
-    --input: oklch(1 0 0 / 13%);
+    --border: oklch(1 0 0 / 9%);
+    --input: oklch(1 0 0 / 14%);
     --ring: oklch(0.72 0.16 162);
     --radius: 0.75rem;
 }
@@ -94,24 +94,37 @@
 .surface-card {
   background: linear-gradient(
     180deg,
-    oklch(0.16 0.006 285 / 88%) 0%,
-    oklch(0.125 0.005 285 / 92%) 100%
+    oklch(0.165 0.008 275 / 86%) 0%,
+    oklch(0.13 0.006 275 / 92%) 100%
   );
   box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 7%),
-    0 12px 32px -18px oklch(0 0 0 / 75%);
+    inset 0 1px 0 oklch(1 0 0 / 7.5%),
+    0 14px 36px -18px oklch(0 0 0 / 72%);
 }
 
-.hero-top-glow {
-  background: radial-gradient(
-    60% 55% at 50% 0%,
-    oklch(0.72 0.15 162 / 14%) 0%,
-    oklch(0.55 0.12 260 / 5%) 48%,
-    transparent 100%
-  );
+.bg-aurora-nvclab {
+  background-image:
+    radial-gradient(62% 48% at 18% 0%, oklch(0.7 0.15 162 / 15%) 0%, transparent 70%),
+    radial-gradient(52% 44% at 86% 18%, oklch(0.58 0.14 265 / 12%) 0%, transparent 72%),
+    radial-gradient(56% 42% at 50% 82%, oklch(0.65 0.12 185 / 9%) 0%, transparent 75%);
+}
+
+.bg-site-grid {
+  background-image:
+    linear-gradient(to right, oklch(1 0 0 / 3.5%) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 3.5%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 30%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 30%, #000 30%, transparent 100%);
+}
+
+.bg-site-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
 }
 
 .dot-field-mask {
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 78% at 50% 25%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 25%, #000 35%, transparent 100%);
 }
