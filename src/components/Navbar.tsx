@@ -1,6 +1,6 @@
 import { Activity, ArrowUpRight, Globe, Terminal } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { buttonVariants } from '@/components/ui/button';
 import {
   normalizeLanguage,
   setAppLanguage,
@@ -13,21 +13,21 @@ export function Navbar() {
   const currentLang = normalizeLanguage(i18n.resolvedLanguage);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 px-4 pt-3 sm:px-6 lg:px-8">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-emerald-500 focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-zinc-950 focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-emerald-500 focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-zinc-950 focus:outline-none"
       >
         {t('nav.skipToContent')}
       </a>
 
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl border border-white/[0.08] bg-background/75 px-3.5 shadow-[0_8px_30px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl sm:px-4">
         <a
           href="#"
-          className="group inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           translate="no"
         >
-          <span className="flex size-8 items-center justify-center overflow-hidden rounded-lg border border-white/15 bg-[#101012] shadow-sm transition-colors group-hover:border-emerald-500/60">
+          <span className="flex size-8 items-center justify-center overflow-hidden rounded-lg border border-white/15 bg-[#101012] shadow-sm transition-colors group-hover:border-emerald-400/60">
             <img
               src="/brand/nvclab.svg"
               alt="NvcLab"
@@ -36,21 +36,24 @@ export function Navbar() {
               className="size-full object-cover"
             />
           </span>
-          <span className="text-base font-semibold tracking-tight text-foreground">
+          <span className="text-[15px] font-semibold tracking-tight text-foreground">
             NvcLab
           </span>
         </a>
 
-        <nav aria-label={t('nav.primaryLabel')} className="hidden items-center gap-6 md:flex">
+        <nav
+          aria-label={t('nav.primaryLabel')}
+          className="hidden items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.02] p-1 md:flex"
+        >
           <a
             href="#products"
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-full px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {t('nav.products')}
           </a>
           <a
             href="#open-source"
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-full px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {t('nav.openSource')}
           </a>
@@ -58,7 +61,7 @@ export function Navbar() {
             href="https://status.nvclab.com"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-emerald-400 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Activity className="size-3.5 text-emerald-400" aria-hidden="true" />
             {t('nav.status')}
@@ -69,7 +72,7 @@ export function Navbar() {
           <div
             role="group"
             aria-label={t('nav.languageLabel')}
-            className="inline-flex items-center rounded-lg border border-border/80 bg-card/70 p-0.5"
+            className="relative inline-flex items-center rounded-xl border border-white/[0.08] bg-white/[0.03] p-0.5"
             translate="no"
           >
             <Globe className="ml-1.5 mr-1 size-3.5 text-muted-foreground" aria-hidden="true" />
@@ -82,13 +85,18 @@ export function Navbar() {
                   onClick={() => setAppLanguage(lng)}
                   aria-pressed={active}
                   className={cn(
-                    'rounded-md px-2 py-1 font-mono text-xs font-medium uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    active
-                      ? 'bg-emerald-500 text-zinc-950'
-                      : 'text-muted-foreground hover:text-foreground',
+                    'relative rounded-lg px-2 py-1 font-mono text-xs font-medium uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    active ? 'text-zinc-950' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
-                  {lng}
+                  {active && (
+                    <motion.span
+                      layoutId="nvclab-lang-pill"
+                      transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                      className="absolute inset-0 rounded-lg bg-emerald-400 shadow-[0_0_16px_rgba(52,211,153,0.35)]"
+                    />
+                  )}
+                  <span className="relative z-10">{lng}</span>
                 </button>
               );
             })}
@@ -98,16 +106,13 @@ export function Navbar() {
             href="https://github.com/NVCLab"
             target="_blank"
             rel="noreferrer"
-            className={cn(
-              buttonVariants({ variant: 'outline', size: 'sm' }),
-              'border-border/80 bg-card/60 hover:bg-accent',
-            )}
+            className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-white/[0.09] bg-white/[0.03] px-3 text-xs font-medium text-foreground transition-colors hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <Terminal className="size-3.5" aria-hidden="true" />
+            <Terminal className="size-3.5 text-emerald-400" aria-hidden="true" />
             <span className="hidden sm:inline" translate="no">
               GitHub
             </span>
-            <ArrowUpRight className="size-3.5 opacity-70" aria-hidden="true" />
+            <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
           </a>
         </div>
       </div>
