@@ -29,7 +29,7 @@
     "title": "Что мы создаём",
     "subtitle": "Живые веб-приложения и сервисы для Telegram, созданные для быстрой и комфортной работы без лишних барьеров.",
     "statusLive": "Работает",
-    "statusWip": "v0.x В разработке",
+    "statusWip": "v0.2.0 · В разработке",
     "launch": "Открыть {{name}}",
     "items": {
       "hubsupports": {
@@ -76,7 +76,7 @@
     "viewAll": "Все репозитории на GitHub",
     "inspect": "Открыть репозиторий",
     "items": {
-      "idwick": "Лёгкий headless-first OpenID Connect (OIDC) Identity Provider на Rust с опциональным SPA-интерфейсом (v0.x WIP).",
+      "idwick": "Лёгкий headless-first OpenID Connect (OIDC) Identity Provider на Rust с опциональным SPA-интерфейсом (v0.2.0 WIP).",
       "nvclab-issues": "Единый публичный трекер для баг-репортов, предложений по улучшению и новых идей игр для всех продуктов NvcLab.",
       "nvclab-web": "Открытый исходный код главной страницы nvclab.com на React, TypeScript и shadcn/ui.",
       "docker-skills": "Публичная подборка инженерных гайдов и лучших практик по современным контейнерным процессам."
