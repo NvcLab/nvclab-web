@@ -79,38 +79,30 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
+      <div className="relative min-h-screen overflow-x-clip text-foreground">
         {/* Full-page layered atmospheric background */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+          className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
         >
           <div className="bg-aurora-nvclab absolute inset-0" />
           <div className="bg-site-grid absolute inset-0" />
-          <div className="bg-site-noise absolute inset-0 opacity-[0.03]" />
+          <div className="bg-site-noise absolute inset-0 opacity-[0.035]" />
         </div>
 
-        <Navbar />
+        <div className="relative z-10">
+          <Navbar />
 
-        <main id="main-content">
+          <main id="main-content">
             {/* Hero */}
             <section className="relative overflow-hidden border-b border-border/70">
-              {/* Interactive KokonutUI DotField behind Hero */}
-              <div
-                aria-hidden="true"
-                className="dot-field-mask pointer-events-none absolute inset-0 -z-10 opacity-60"
+              <DotField
+                className="min-h-0 block bg-transparent text-emerald-300/85 dark:bg-transparent dark:text-emerald-300/85"
+                spacing={22}
+                seed={42}
+                interactive
               >
-                <DotField
-                  className="size-full bg-transparent"
-                  spacing={24}
-                  seed={42}
-                  interactive={false}
-                >
-                  {null}
-                </DotField>
-              </div>
-
-              <div className="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
+                <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-14 text-foreground sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -189,7 +181,8 @@ export function App() {
                     </div>
                   ))}
                 </motion.dl>
-              </div>
+                </div>
+              </DotField>
             </section>
 
             {/* Live Products — Asymmetric Bento Showcase */}
@@ -558,7 +551,8 @@ export function App() {
               </span>
             </div>
           </div>
-        </footer>
+          </footer>
+        </div>
       </div>
     </MotionConfig>
   );

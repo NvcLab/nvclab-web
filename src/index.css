@@ -104,9 +104,9 @@
 
 .bg-aurora-nvclab {
   background-image:
-    radial-gradient(62% 48% at 18% 0%, oklch(0.7 0.15 162 / 15%) 0%, transparent 70%),
-    radial-gradient(52% 44% at 86% 18%, oklch(0.58 0.14 265 / 12%) 0%, transparent 72%),
-    radial-gradient(56% 42% at 50% 82%, oklch(0.65 0.12 185 / 9%) 0%, transparent 75%);
+    radial-gradient(62% 50% at 16% 0%, oklch(0.7 0.16 162 / 22%) 0%, transparent 68%),
+    radial-gradient(54% 46% at 88% 20%, oklch(0.58 0.15 265 / 18%) 0%, transparent 70%),
+    radial-gradient(58% 46% at 50% 85%, oklch(0.66 0.13 185 / 14%) 0%, transparent 74%);
 }
 
 .bg-site-grid {
