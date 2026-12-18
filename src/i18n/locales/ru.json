@@ -59,7 +59,7 @@
       "idwick": {
         "category": "Идентичность и OIDC",
         "tagline": "Лёгкий Headless-First OIDC Identity Provider",
-        "description": "Self-hosted OpenID Connect 1.0 / OAuth 2.1 Identity Provider на Rust (~25–35 МБ RAM) без самописной криптографии и с опциональным встроенным SPA-интерфейсом.",
+        "description": "Self-hosted OpenID Connect 1.0 / OAuth 2.1 Identity Provider на Rust (~18 МБ RSS) без самописной криптографии и с опциональным встроенным SPA-интерфейсом.",
         "highlights": [
           "Headless OpenAPI 3.1 + опциональный встроенный React SPA",
           "EdDSA (Ed25519) JWKS с ротацией ключей без простоя",
