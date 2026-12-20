@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "NvcLab — Independent Product Lab",
-    "description": "Independent product lab building fast, ad-free web platforms, browser games, and Telegram ecosystems."
+    "description": "Self-hosted identity software, browser games, and Telegram tools built with no ads or trackers."
   },
   "nav": {
     "skipToContent": "Skip to main content",
@@ -13,77 +13,77 @@
   },
   "hero": {
     "statusPill": "All NvcLab services operational",
-    "title": "Fast, Ad-Free Web & Telegram Products",
-    "subtitle": "designs and operates independent web platforms, browser games, and Telegram tools — built for speed, reliability, and a clean user experience without ads or clutter.",
-    "ctaProducts": "Explore Products",
+    "title": "Web apps, games, and self-hosted tools.",
+    "subtitle": "builds and runs browser games, Telegram support tools, and self-hosted OIDC software. No ads, no trackers, no third-party analytics.",
+    "ctaProducts": "Products",
     "ctaOpenSource": "Open Source",
     "metrics": {
-      "platforms": "Products & Platforms",
-      "games": "Instant Browser Games",
-      "ads": "Ads & Trackers",
-      "uptime": "Status Monitoring"
+      "platforms": "Products",
+      "games": "Browser games",
+      "ads": "Ads & trackers",
+      "uptime": "Status monitoring"
     }
   },
   "products": {
-    "eyebrow": "Live Products",
-    "title": "What We Build",
-    "subtitle": "Production web apps and Telegram tools designed for everyday speed, privacy, and zero friction.",
+    "eyebrow": "Products",
+    "title": "What we run",
+    "subtitle": "Hosted apps you can open in a browser or Telegram, plus self-hosted software you can run on your own server.",
     "statusLive": "Live",
     "statusWip": "v0.5.0 · WIP",
-    "launch": "Launch {{name}}",
+    "launch": "Open {{name}}",
     "items": {
       "hubsupports": {
-        "category": "Telegram Ecosystem",
-        "tagline": "Multi-Tenant Telegram Support Platform",
-        "description": "Combines client support bots, a real-time operator web dashboard, and a native Telegram Mini App so teams can handle user requests in one streamlined workspace.",
+        "category": "Telegram",
+        "tagline": "Multi-tenant Telegram support platform",
+        "description": "Connects client Telegram bots, a live operator web dashboard, and a Telegram Mini App. Each team gets an isolated workspace for incoming tickets.",
         "highlights": [
-          "Instant ticket routing directly inside Telegram",
+          "Routes client messages directly inside Telegram",
           "Real-time web dashboard for support operators",
-          "Native Telegram Mini App experience",
-          "Isolated workspaces for independent teams"
+          "Runs inside Telegram as a Mini App",
+          "Isolated workspaces per team"
         ],
         "tags": ["Telegram Bots", "Mini App", "Web Dashboard", "Multi-Tenant"]
       },
       "gamehub": {
-        "category": "Browser Gaming",
-        "tagline": "Ad-Free Modular Browser Gaming Platform",
-        "description": "A fast, distraction-free gaming platform with 14 instant games, real-time PvP rooms, cloud save synchronization, and smooth adaptive visuals across desktop and mobile.",
+        "category": "Browser games",
+        "tagline": "Ad-free browser games",
+        "description": "14 games that start directly in the browser with real-time PvP rooms and cloud saves. Works on desktop and mobile with no ads.",
         "highlights": [
-          "14 instant games with zero ads and fast startup",
-          "Real-time PvP multiplayer rooms with friends",
+          "14 browser games with no ads or install step",
+          "Real-time PvP rooms with friends",
           "Cloud saves synced across devices",
-          "Adaptive graphics for both desktop and mobile"
+          "Works on desktop and mobile browsers"
         ],
-        "tags": ["14 Instant Games", "Real-Time PvP", "Cloud Saves", "Ad-Free"]
+        "tags": ["14 Games", "Real-Time PvP", "Cloud Saves", "Ad-Free"]
       },
       "idwick": {
-        "category": "Identity & OIDC",
-        "tagline": "Lightweight Headless-First OIDC Identity Provider",
-        "description": "A self-hosted OpenID Connect 1.0 / OAuth 2.1 Identity Provider written in Rust (~18 MB RSS), featuring zero custom cryptography and an optional bundled SPA UI.",
+        "category": "Self-hosted OIDC",
+        "tagline": "OIDC Identity Provider in Rust (~18 MB RAM)",
+        "description": "Self-hosted OpenID Connect 1.0 and OAuth 2.1 provider for VPS and homelab setups. Runs in one Rust binary with no Node.js runtime, no custom cryptography, and an optional built-in UI.",
         "highlights": [
-          "Headless OpenAPI 3.1 + optional bundled React SPA",
-          "EdDSA (Ed25519) JWKS with zero-downtime key rotation",
-          "Mandatory PKCE S256 and refresh token reuse detection",
-          "Isolated Docker Compose stack with zero telemetry"
+          "Headless OpenAPI 3.1 API or built-in React UI (SERVE_UI)",
+          "Ed25519 (EdDSA) JWKS with zero-downtime key rotation",
+          "Required PKCE S256 and refresh token reuse detection",
+          "Docker Compose stack with isolated DB and no telemetry"
         ],
-        "tags": ["Rust", "OIDC 1.0", "Self-Hosted", "MPL-2.0"]
+        "tags": ["Rust", "OIDC 1.0", "Homelab", "MPL-2.0"]
       }
     }
   },
   "openSource": {
-    "eyebrow": "Community & Feedback",
-    "title": "Open Source & Public Roadmap",
-    "viewAll": "View All on GitHub",
-    "inspect": "Open Repository",
+    "eyebrow": "Open Source",
+    "title": "Public repositories",
+    "viewAll": "GitHub",
+    "inspect": "Repository",
     "items": {
-      "idwick": "Lightweight, headless-first OpenID Connect (OIDC) Identity Provider written in Rust with Passkeys, Magic Links, 2FA, optional SPA UI, and thin SDKs (v0.5.0 WIP).",
-      "nvclab-issues": "Public issue tracker for bug reports, feature requests, and new GameHub game ideas across all NvcLab products.",
-      "nvclab-web": "Open-source homepage for nvclab.com built with React, TypeScript, and shadcn/ui.",
-      "docker-skills": "Public collection of engineering guides and best practices for modern container workflows."
+      "idwick": "Self-hosted OIDC Identity Provider in Rust (~18 MB RAM) with Passkeys, Magic Links, 2FA, ForwardAuth, optional UI, and Python/TS SDKs.",
+      "nvclab-issues": "Public issue tracker for bug reports, feature requests, and GameHub game ideas across NvcLab projects.",
+      "nvclab-web": "Source code for nvclab.com built with React, TypeScript, and a static Go server.",
+      "docker-skills": "Guides and patterns for writing Dockerfiles, BuildKit caching, and multi-stage builds."
     }
   },
   "footer": {
-    "tagline": "Independent product lab building clean web platforms and Telegram tools.",
+    "tagline": "Independent lab building web apps, Telegram tools, and self-hosted software.",
     "status": "Status",
     "supportBot": "Support Bot"
   }
