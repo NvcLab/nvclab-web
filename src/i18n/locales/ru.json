@@ -16,21 +16,32 @@
     "title": "Веб-сервисы, игры и self-hosted софт.",
     "subtitle": "делает и поддерживает браузерные игры, платформу поддержки в Telegram и self-hosted OIDC-провайдер. Без рекламы, трекеров и сторонней аналитики.",
     "ctaProducts": "Продукты",
-    "ctaOpenSource": "Open Source",
-    "metrics": {
-      "platforms": "Продукта",
-      "games": "Браузерных игр",
-      "ads": "Рекламы и трекеров",
-      "uptime": "Мониторинг статуса"
+    "ctaOpenSource": "GitHub",
+    "panel": {
+      "header": "nvclab.com · сервисы",
+      "status": "Работает",
+      "hubsupportsValue": "Онлайн · Telegram",
+      "gamehubValue": "Онлайн · 14 игр",
+      "idwickValue": "v0.5.0 · ~18 МБ RAM",
+      "adsLabel": "Реклама и трекеры",
+      "adsValue": "0",
+      "monitoringLabel": "Мониторинг",
+      "monitoringValue": "status.nvclab.com"
     }
   },
   "products": {
     "eyebrow": "Продукты",
     "title": "Что мы поддерживаем",
-    "subtitle": "Веб-приложения и сервисы в Telegram, плюс open-source инструменты для запуска на своём сервере или в homelab.",
+    "subtitle": "Веб-приложения и сервисы в Telegram, плюс open-source софт для запуска на своём сервере или в homelab.",
     "statusLive": "Работает",
     "statusWip": "v0.5.0 · В разработке",
     "launch": "Открыть {{name}}",
+    "widgets": {
+      "hsTicket1": "открыт · Telegram",
+      "hsTicket2": "ответ · Mini App",
+      "ghRoom": "2/2 игроков · онлайн",
+      "ghMeta": "14 игр · PvP · Облачные сохранения · 0 рекламы"
+    },
     "items": {
       "hubsupports": {
         "category": "Telegram",
@@ -41,8 +52,7 @@
           "Веб-панель операторов в реальном времени",
           "Работает внутри Telegram как Mini App",
           "Изолированные рабочие пространства для команд"
-        ],
-        "tags": ["Telegram-боты", "Mini App", "Веб-панель", "Мультитенантность"]
+        ]
       },
       "gamehub": {
         "category": "Браузерные игры",
@@ -53,8 +63,7 @@
           "PvP-комнаты в реальном времени с друзьями",
           "Облачные сохранения между устройствами",
           "Работает в десктопных и мобильных браузерах"
-        ],
-        "tags": ["14 игр", "PvP онлайн", "Облачные сохранения", "Без рекламы"]
+        ]
       },
       "idwick": {
         "category": "Self-hosted OIDC",
@@ -65,16 +74,34 @@
           "Ed25519 (EdDSA) JWKS с ротацией ключей без простоя",
           "Обязательный PKCE S256 и детект повтора refresh-токенов",
           "Docker Compose с изолированной БД и без телеметрии"
-        ],
-        "tags": ["Rust", "OIDC 1.0", "Homelab", "MPL-2.0"]
+        ]
       }
+    }
+  },
+  "principles": {
+    "noAds": {
+      "title": "Без рекламы и трекеров",
+      "description": "Никаких рекламных сетей, сторонней аналитики поведения и скрытых подписок."
+    },
+    "selfHost": {
+      "title": "В облаке или у себя",
+      "description": "Открывайте готовые веб-сервисы сразу или разворачивайте idwick на своём VPS / homelab."
+    },
+    "openSource": {
+      "title": "Открытый код и трекер",
+      "description": "Инфраструктурные проекты, сайты и публичный трекер задач открыты на GitHub."
+    },
+    "uptime": {
+      "title": "Публичный мониторинг",
+      "description": "Круглосуточная проверка доступности всех сервисов на status.nvclab.com."
     }
   },
   "openSource": {
     "eyebrow": "Open Source",
     "title": "Публичные репозитории",
-    "viewAll": "GitHub",
-    "inspect": "Репозиторий",
+    "subtitle": "Исходный код, трекер задач и руководства по контейнерам под организацией NvcLab.",
+    "viewAll": "Все на GitHub",
+    "inspect": "Открыть репозиторий",
     "items": {
       "idwick": "Self-hosted OIDC Identity Provider на Rust (~18 МБ RAM) с Passkeys, Magic Links, 2FA, ForwardAuth, опциональным UI и SDK для Python/TS.",
       "nvclab-issues": "Публичный трекер для баг-репортов, предложений и идей игр для проектов NvcLab.",

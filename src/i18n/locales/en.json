@@ -16,21 +16,32 @@
     "title": "Web apps, games, and self-hosted tools.",
     "subtitle": "builds and runs browser games, Telegram support tools, and self-hosted OIDC software. No ads, no trackers, no third-party analytics.",
     "ctaProducts": "Products",
-    "ctaOpenSource": "Open Source",
-    "metrics": {
-      "platforms": "Products",
-      "games": "Browser games",
-      "ads": "Ads & trackers",
-      "uptime": "Status monitoring"
+    "ctaOpenSource": "GitHub",
+    "panel": {
+      "header": "nvclab.com · services",
+      "status": "Operational",
+      "hubsupportsValue": "Live · Telegram",
+      "gamehubValue": "Live · 14 games",
+      "idwickValue": "v0.5.0 · ~18 MB RAM",
+      "adsLabel": "Ads & trackers",
+      "adsValue": "0",
+      "monitoringLabel": "Status checks",
+      "monitoringValue": "status.nvclab.com"
     }
   },
   "products": {
     "eyebrow": "Products",
     "title": "What we run",
-    "subtitle": "Hosted apps you can open in a browser or Telegram, plus self-hosted software you can run on your own server.",
+    "subtitle": "Hosted apps you can open in a browser or Telegram, plus open-source software you can run on your own server.",
     "statusLive": "Live",
     "statusWip": "v0.5.0 · WIP",
     "launch": "Open {{name}}",
+    "widgets": {
+      "hsTicket1": "open · Telegram",
+      "hsTicket2": "replied · Mini App",
+      "ghRoom": "2/2 players · live",
+      "ghMeta": "14 games · PvP · Cloud saves · 0 ads"
+    },
     "items": {
       "hubsupports": {
         "category": "Telegram",
@@ -41,8 +52,7 @@
           "Real-time web dashboard for support operators",
           "Runs inside Telegram as a Mini App",
           "Isolated workspaces per team"
-        ],
-        "tags": ["Telegram Bots", "Mini App", "Web Dashboard", "Multi-Tenant"]
+        ]
       },
       "gamehub": {
         "category": "Browser games",
@@ -53,8 +63,7 @@
           "Real-time PvP rooms with friends",
           "Cloud saves synced across devices",
           "Works on desktop and mobile browsers"
-        ],
-        "tags": ["14 Games", "Real-Time PvP", "Cloud Saves", "Ad-Free"]
+        ]
       },
       "idwick": {
         "category": "Self-hosted OIDC",
@@ -65,16 +74,34 @@
           "Ed25519 (EdDSA) JWKS with zero-downtime key rotation",
           "Required PKCE S256 and refresh token reuse detection",
           "Docker Compose stack with isolated DB and no telemetry"
-        ],
-        "tags": ["Rust", "OIDC 1.0", "Homelab", "MPL-2.0"]
+        ]
       }
+    }
+  },
+  "principles": {
+    "noAds": {
+      "title": "No ads or trackers",
+      "description": "No ad networks, no third-party behavioral analytics, and no paywalled basics."
+    },
+    "selfHost": {
+      "title": "Hosted or self-hosted",
+      "description": "Use our hosted apps directly or deploy idwick on your own VPS or homelab."
+    },
+    "openSource": {
+      "title": "Open source where it matters",
+      "description": "Core infrastructure, websites, and public issue tracking live on GitHub."
+    },
+    "uptime": {
+      "title": "Public uptime checks",
+      "description": "Live health monitoring for all services at status.nvclab.com."
     }
   },
   "openSource": {
     "eyebrow": "Open Source",
     "title": "Public repositories",
-    "viewAll": "GitHub",
-    "inspect": "Repository",
+    "subtitle": "Source code, issue tracking, and container guides published under NvcLab.",
+    "viewAll": "All on GitHub",
+    "inspect": "Open repository",
     "items": {
       "idwick": "Self-hosted OIDC Identity Provider in Rust (~18 MB RAM) with Passkeys, Magic Links, 2FA, ForwardAuth, optional UI, and Python/TS SDKs.",
       "nvclab-issues": "Public issue tracker for bug reports, feature requests, and GameHub game ideas across NvcLab projects.",
