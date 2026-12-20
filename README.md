@@ -4,7 +4,7 @@
 
 # NvcLab Web
 
-**Official public homepage for [nvclab.com](https://nvclab.com)**
+**Public homepage for [nvclab.com](https://nvclab.com)**
 
 [![Live](https://img.shields.io/badge/Live-nvclab.com-10b981?style=flat-square)](https://nvclab.com)
 [![CI](https://img.shields.io/github/actions/workflow/status/NvcLab/nvclab-web/ci.yml?label=CI&style=flat-square)](https://github.com/NvcLab/nvclab-web/actions/workflows/ci.yml)
@@ -15,26 +15,26 @@
 
 ---
 
-Open-source landing page and product showcase for **NvcLab** — an independent product lab building fast, ad-free web platforms, browser games, and Telegram ecosystems.
+Open-source homepage for **NvcLab**, an independent lab building ad-free web apps, browser games, and Telegram tools.
 
 ## Products
 
 | Product | Status | Description | Link |
 | :--- | :---: | :--- | :--- |
 | **HubSupports** | Live | Multi-tenant Telegram support platform with bots, operator dashboard, and Mini App | [hs.nvclab.com](https://hs.nvclab.com/miniapp/) |
-| **GameHub** | Live | Ad-free browser gaming platform with 14 instant games, real-time PvP, and cloud saves | [gamehub.nvclab.com](https://gamehub.nvclab.com) |
-| **idwick** | `v0.x WIP` | Lightweight, headless-first OpenID Connect (OIDC) Identity Provider written in Rust | [idwick.nvclab.com](https://idwick.nvclab.com) |
+| **GameHub** | Live | Ad-free browser gaming platform with 14 games, real-time PvP, and cloud saves | [gamehub.nvclab.com](https://gamehub.nvclab.com) |
+| **idwick** | `v0.x WIP` | Self-hosted OpenID Connect (OIDC) Identity Provider written in Rust | [idwick.nvclab.com](https://idwick.nvclab.com) |
 
-## Built With
+## Stack
 
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, `shadcn/ui`, `KokonutUI`, `Motion`, self-hosted Geist Variable typography, and EN/RU `i18next` localization.
-- **Runtime:** Zero-dependency Go static server (`server/main.go`) in a non-root `distroless` container with strict security headers (CSP, Trusted Types, HSTS, COOP) and `/health` probe.
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, `shadcn/ui`, `KokonutUI`, `Motion`, self-hosted Geist Variable fonts, and EN/RU `i18next` locales.
+- **Runtime:** static Go HTTP server (`server/main.go`) in a non-root `distroless` container with CSP, Trusted Types, HSTS, COOP headers, and a `/health` endpoint.
 
 ## Links
 
-- **Live site:** [nvclab.com](https://nvclab.com) · **Status:** [status.nvclab.com](https://status.nvclab.com)
-- **Bug reports & ideas:** [NvcLab/nvclab-issues](https://github.com/NvcLab/nvclab-issues)
-- **Contributing:** see [CONTRIBUTING.md](./CONTRIBUTING.md) · **Security:** see [SECURITY.md](./SECURITY.md)
+- Live site: [nvclab.com](https://nvclab.com) · Status: [status.nvclab.com](https://status.nvclab.com)
+- Bug reports and ideas: [NvcLab/nvclab-issues](https://github.com/NvcLab/nvclab-issues)
+- [CONTRIBUTING.md](./CONTRIBUTING.md) · [SECURITY.md](./SECURITY.md)
 
 ## License
 
