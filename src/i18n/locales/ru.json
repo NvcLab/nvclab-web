@@ -22,7 +22,7 @@
       "status": "Работает",
       "hubsupportsValue": "Онлайн · Telegram",
       "gamehubValue": "Онлайн · 14 игр",
-      "idwickValue": "v0.5.0 · ~18 МБ RAM",
+      "idwickValue": "v0.6.0 · ~18 МБ RAM",
       "adsLabel": "Реклама и трекеры",
       "adsValue": "0",
       "monitoringLabel": "Мониторинг",
@@ -34,7 +34,7 @@
     "title": "Что мы поддерживаем",
     "subtitle": "Веб-приложения и сервисы в Telegram, плюс open-source софт для запуска на своём сервере или в homelab.",
     "statusLive": "Работает",
-    "statusWip": "v0.5.0 · В разработке",
+    "statusWip": "v0.6.0 · В разработке",
     "launch": "Открыть {{name}}",
     "widgets": {
       "hsTicket1": "открыт · Telegram",

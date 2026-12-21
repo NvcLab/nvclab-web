@@ -22,7 +22,7 @@
       "status": "Operational",
       "hubsupportsValue": "Live · Telegram",
       "gamehubValue": "Live · 14 games",
-      "idwickValue": "v0.5.0 · ~18 MB RAM",
+      "idwickValue": "v0.6.0 · ~18 MB RAM",
       "adsLabel": "Ads & trackers",
       "adsValue": "0",
       "monitoringLabel": "Status checks",
@@ -34,7 +34,7 @@
     "title": "What we run",
     "subtitle": "Hosted apps you can open in a browser or Telegram, plus open-source software you can run on your own server.",
     "statusLive": "Live",
-    "statusWip": "v0.5.0 · WIP",
+    "statusWip": "v0.6.0 · WIP",
     "launch": "Open {{name}}",
     "widgets": {
       "hsTicket1": "open · Telegram",
