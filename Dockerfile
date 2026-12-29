@@ -17,7 +17,7 @@ COPY scripts ./scripts
 COPY src ./src
 RUN npm run build
 
-FROM --platform=$BUILDPLATFORM golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac AS server-build
+FROM --platform=$BUILDPLATFORM golang:1.27-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e AS server-build
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /src/server
