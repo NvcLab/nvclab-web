@@ -1,117 +1,168 @@
 {
   "meta": {
     "title": "NvcLab — Независимая лаборатория",
-    "description": "Self-hosted OIDC-сервер, браузерные игры и инструменты для Telegram без рекламы и трекеров."
+    "description": "Self-hosted OIDC-сервер, браузерные игры, документация и инструменты для Telegram без рекламы и трекеров."
+  },
+  "common": {
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "copyFailed": "Буфер недоступен",
+    "resetFilters": "Сбросить фильтры",
+    "openExternal": "Открыть",
+    "docs": "Документация",
+    "source": "Код",
+    "all": "Все"
   },
   "nav": {
     "skipToContent": "Перейти к основному содержимому",
     "primaryLabel": "Основная навигация",
+    "home": "Обзор",
     "products": "Продукты",
     "openSource": "Open Source",
+    "principles": "Принципы",
+    "docs": "Документация",
     "status": "Статус",
-    "languageLabel": "Переключить язык"
+    "languageLabel": "Переключить язык",
+    "menuOpen": "Открыть меню навигации",
+    "menuClose": "Закрыть меню навигации"
   },
-  "hero": {
+  "home": {
     "statusPill": "Все сервисы NvcLab работают штатно",
-    "title": "Веб-сервисы, игры и self-hosted софт.",
-    "subtitle": "делает и поддерживает браузерные игры, платформу поддержки в Telegram и self-hosted OIDC-провайдер. Без рекламы, трекеров и сторонней аналитики.",
-    "ctaProducts": "Продукты",
-    "ctaOpenSource": "GitHub",
-    "panel": {
-      "header": "nvclab.com · сервисы",
+    "title": "Веб-приложения, игры и self-hosted софт.",
+    "subtitle": "разрабатывает и поддерживает браузерные игры, платформу поддержки в Telegram и self-hosted OIDC-провайдер на Rust. Без рекламы и поведенческих трекеров.",
+    "ctaProducts": "Каталог продуктов",
+    "ctaDocs": "Документация",
+    "ctaGithub": "GitHub",
+    "registry": {
+      "header": "nvclab.com · реестр сервисов",
       "status": "Работает",
-      "hubsupportsValue": "Онлайн · Telegram",
-      "gamehubValue": "Онлайн · 14 игр",
-      "idwickValue": "v0.8.0 · ~18 МБ RAM",
-      "adsLabel": "Реклама и трекеры",
-      "adsValue": "0",
-      "monitoringLabel": "Мониторинг",
-      "monitoringValue": "status.nvclab.com"
-    }
+      "colService": "Сервис",
+      "colHost": "Адрес",
+      "colRuntime": "Стек",
+      "colStatus": "Статус",
+      "viewAll": "Полные спецификации продуктов"
+    },
+    "principlesTitle": "Принципы работы",
+    "principlesLink": "Все принципы и безопасность",
+    "reposTitle": "Публичные репозитории",
+    "reposLink": "Все репозитории"
   },
   "products": {
     "eyebrow": "Продукты",
-    "title": "Что мы поддерживаем",
-    "subtitle": "Веб-приложения и сервисы в Telegram, плюс open-source софт для запуска на своём сервере или в homelab.",
+    "title": "Сервисы и софт в поддержке",
+    "subtitle": "Готовые веб-приложения и инструменты в Telegram, плюс open-source софт для запуска на своём VPS или в homelab.",
+    "filterLabel": "Фильтр продуктов по статусу",
+    "searchLabel": "Поиск по продуктам",
+    "searchPlaceholder": "Поиск по названию, хосту или стеку...",
     "statusLive": "Работает",
-    "statusWip": "v0.8.0 · В разработке",
+    "statusPre1": "До v1.0",
+    "deploymentHosted": "Облачный",
+    "deploymentSelfHosted": "Self-hosted",
+    "specHost": "Адрес",
+    "specVersion": "Версия",
+    "specRuntime": "Стек",
+    "specModel": "Запуск",
     "launch": "Открыть {{name}}",
-    "widgets": {
-      "hsTicket1": "открыт · Telegram",
-      "hsTicket2": "ответ · Mini App",
-      "ghRoom": "2/2 игроков · онлайн",
-      "ghMeta": "14 игр · PvP · Облачные сохранения · 0 рекламы"
-    },
+    "emptyTitle": "Ничего не найдено",
+    "emptyDescription": "По текущему фильтру или поисковому запросу сервисы не найдены.",
     "items": {
       "hubsupports": {
-        "category": "Telegram",
         "tagline": "Платформа поддержки клиентов в Telegram",
-        "description": "Связывает клиентских Telegram-ботов, веб-панель операторов в реальном времени и Telegram Mini App. У каждой команды изолированное рабочее пространство для обращений.",
+        "description": "Связывает клиентских Telegram-ботов, веб-панель операторов в реальном времени и Telegram Mini App. Каждая команда работает в изолированном пространстве.",
         "highlights": [
           "Маршрутизация обращений прямо внутри Telegram",
           "Веб-панель операторов в реальном времени",
           "Работает внутри Telegram как Mini App",
-          "Изолированные рабочие пространства для команд"
+          "Изолированные рабочие пространства команд"
         ]
       },
       "gamehub": {
-        "category": "Браузерные игры",
-        "tagline": "Браузерные игры без рекламы",
-        "description": "14 игр, которые открываются прямо в браузере, с PvP-комнатами в реальном времени и облачными сохранениями. Работает на ПК и телефонах без рекламы.",
+        "tagline": "Браузерные игры с PvP и облачными сохранениями",
+        "description": "14 браузерных игр с PvP-комнатами в реальном времени и синхронизацией сохранений на ПК и телефонах. Без рекламных скриптов и установки.",
         "highlights": [
-          "14 браузерных игр без рекламы и установки",
-          "PvP-комнаты в реальном времени с друзьями",
+          "14 браузерных игр без рекламы",
+          "PvP-комнаты в реальном времени по коду",
           "Облачные сохранения между устройствами",
           "Работает в десктопных и мобильных браузерах"
         ]
       },
       "idwick": {
-        "category": "Self-hosted OIDC",
-        "tagline": "OIDC Identity Provider на Rust (~18 МБ RAM)",
-        "description": "Self-hosted OpenID Connect 1.0 и OAuth 2.1 провайдер для VPS и homelab. Один Rust-бинарник без Node.js, без самописной криптографии и с опциональным встроенным UI.",
+        "tagline": "Self-hosted OIDC Identity Provider на Rust",
+        "description": "Провайдер OpenID Connect 1.0 и OAuth 2.1 в одном Rust-бинарнике (~18 МБ RAM). Поддерживает PostgreSQL 16+ или однофайловый SQLite WAL, ForwardAuth и опциональный React UI.",
         "highlights": [
-          "Headless OpenAPI 3.1 API или встроенный React UI (SERVE_UI)",
-          "Ed25519 (EdDSA) JWKS с ротацией ключей без простоя",
+          "Headless OpenAPI 3.1 API или встроенный UI (SERVE_UI)",
+          "Ed25519 JWKS и ротация KEK без простоя",
           "Обязательный PKCE S256 и детект повтора refresh-токенов",
-          "Docker Compose с изолированной БД и без телеметрии"
+          "Без телеметрии, Docker Compose или один контейнер SQLite"
+        ]
+      },
+      "docs": {
+        "tagline": "Единый портал версионированной документации",
+        "description": "Документация как код для проектов NvcLab: маршруты по версиям, поиск и машиночитаемые выгрузки llms.txt для ИИ-агентов.",
+        "highlights": [
+          "Версионированные пути (/idwick/0.8.0/...)",
+          "Исходники в Markdown напрямую в GitHub",
+          "Статическая сборка с llms.txt и сырыми .md",
+          "Единая структура для всех проектов NvcLab"
         ]
       }
     }
   },
   "principles": {
+    "eyebrow": "Принципы",
+    "title": "Как NvcLab проектирует и поддерживает сервисы",
+    "subtitle": "Инженерные правила, единые для всех веб-приложений и open-source релизов.",
     "noAds": {
       "title": "Без рекламы и трекеров",
       "description": "Никаких рекламных сетей, сторонней аналитики поведения и скрытых подписок."
     },
     "selfHost": {
       "title": "В облаке или у себя",
-      "description": "Открывайте готовые веб-сервисы сразу или разворачивайте idwick на своём VPS / homelab."
+      "description": "Открывайте готовые веб-сервисы сразу или разворачивайте idwick на своём VPS или в homelab."
     },
     "openSource": {
       "title": "Открытый код и трекер",
-      "description": "Инфраструктурные проекты, сайты и публичный трекер задач открыты на GitHub."
+      "description": "Инфраструктурные проекты, сайты, документация и публичный трекер задач открыты на GitHub."
     },
     "uptime": {
       "title": "Публичный мониторинг",
-      "description": "Круглосуточная проверка доступности всех сервисов на status.nvclab.com."
-    }
+      "description": "Круглосуточные внешние проверки доступности всех сервисов на status.nvclab.com."
+    },
+    "securityTitle": "Безопасность и обратная связь",
+    "securityBody": "Сообщайте об уязвимостях приватно через GitHub Security Advisories (правила в SECURITY.md). Публичные баги и идеи принимаются в NvcLab/nvclab-issues.",
+    "securityPolicy": "Открыть SECURITY.md",
+    "issueTracker": "Трекер задач",
+    "statusPage": "Страница статуса"
   },
   "openSource": {
     "eyebrow": "Open Source",
     "title": "Публичные репозитории",
-    "subtitle": "Исходный код, трекер задач и руководства по контейнерам под организацией NvcLab.",
-    "viewAll": "Все на GitHub",
-    "inspect": "Открыть репозиторий",
+    "subtitle": "Исходный код, документация, шаблоны контейнеров и публичный трекер задач под github.com/NvcLab.",
+    "filterLabel": "Фильтр репозиториев по тегу",
+    "viewAll": "Организация на GitHub",
+    "cloneLabel": "Скопировать команду git clone для {{name}}",
+    "licenseLabel": "Лицензия",
+    "emptyTitle": "Нет репозиториев с таким тегом",
+    "emptyDescription": "Сбросьте фильтр, чтобы увидеть все публичные репозитории.",
     "items": {
-      "idwick": "Self-hosted OIDC Identity Provider на Rust (~18 МБ RAM) с Passkeys, Magic Links, 2FA, ForwardAuth, опциональным UI и SDK для Python/TS.",
+      "idwick": "Self-hosted OIDC Identity Provider на Rust (~18 МБ RAM) с Passkeys, Magic Links, 2FA, ForwardAuth, режимом SQLite WAL и SDK для TS/Python/Rust.",
+      "nvclab-docs": "Единый портал версионированной документации проектов NvcLab на Astro и Markdown с поддержкой llms.txt.",
       "nvclab-issues": "Публичный трекер для баг-репортов, предложений и идей игр для проектов NvcLab.",
-      "nvclab-web": "Исходный код nvclab.com на React, TypeScript и статическом Go-сервере.",
-      "docker-skills": "Руководства и шаблоны для Dockerfile, кеширования BuildKit и multi-stage сборок."
+      "nvclab-web": "Исходный код nvclab.com на React, TypeScript и статическом distroless Go-сервере.",
+      "docker-skills": "Руководства и шаблоны для Dockerfile, кеширования BuildKit, секретов и multi-stage сборок."
     }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Страница не найдена",
+    "description": "Запрошенный путь не существует на nvclab.com.",
+    "backHome": "Вернуться на главную"
   },
   "footer": {
     "tagline": "Независимая лаборатория: веб-приложения, инструменты для Telegram и self-hosted софт.",
     "status": "Статус",
-    "supportBot": "Бот поддержки"
+    "docs": "Документация",
+    "supportBot": "Бот поддержки",
+    "issues": "Задачи"
   }
 }

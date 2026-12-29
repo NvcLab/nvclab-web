@@ -1,14 +1,24 @@
-export type ProductKey = 'hubsupports' | 'gamehub' | 'idwick';
-export type OpenSourceRepoKey = 'idwick' | 'nvclab-issues' | 'nvclab-web' | 'docker-skills';
+export type ProductKey = 'hubsupports' | 'gamehub' | 'idwick' | 'docs';
+export type ProductStatus = 'live' | 'pre1';
+export type OpenSourceRepoKey =
+  | 'idwick'
+  | 'nvclab-docs'
+  | 'nvclab-issues'
+  | 'nvclab-web'
+  | 'docker-skills';
 
 export interface ProductMeta {
   id: ProductKey;
   name: string;
   url: string;
+  docsUrl?: string;
+  repoUrl?: string;
   displayHost: string;
-  avatar: string;
-  accent: 'emerald' | 'indigo' | 'amber';
-  status: 'live' | 'wip';
+  avatar?: string;
+  status: ProductStatus;
+  version: string;
+  runtime: string;
+  deployment: 'hosted' | 'self-hosted';
 }
 
 export interface OpenSourceRepoMeta {
@@ -16,15 +26,20 @@ export interface OpenSourceRepoMeta {
   name: string;
   fullName: string;
   url: string;
+  cloneUrl: string;
+  license: string;
   tags: string[];
 }
 
-export const HERO_METRICS = [
-  { key: 'platforms', value: '3' },
-  { key: 'games', value: '14' },
-  { key: 'ads', value: '0' },
-  { key: 'uptime', value: '24/7' },
-] as const;
+export const EXTERNAL_LINKS = {
+  github: 'https://github.com/NvcLab',
+  issues: 'https://github.com/NvcLab/nvclab-issues',
+  status: 'https://status.nvclab.com',
+  docs: 'https://docs.nvclab.com',
+  idwickDocs: 'https://docs.nvclab.com/idwick/0.8.0/overview',
+  supportBot: 'https://t.me/HubSupportsBot',
+  security: 'https://github.com/NvcLab/nvclab-web/blob/main/SECURITY.md',
+} as const;
 
 export const LIVE_PRODUCTS: ProductMeta[] = [
   {
@@ -33,8 +48,10 @@ export const LIVE_PRODUCTS: ProductMeta[] = [
     url: 'https://hs.nvclab.com/miniapp/',
     displayHost: 'hs.nvclab.com',
     avatar: '/brand/hubsupports.svg',
-    accent: 'emerald',
     status: 'live',
+    version: 'Production',
+    runtime: 'Telegram Bot + Web',
+    deployment: 'hosted',
   },
   {
     id: 'gamehub',
@@ -42,17 +59,35 @@ export const LIVE_PRODUCTS: ProductMeta[] = [
     url: 'https://gamehub.nvclab.com',
     displayHost: 'gamehub.nvclab.com',
     avatar: '/brand/gamehub.svg',
-    accent: 'indigo',
     status: 'live',
+    version: 'Production',
+    runtime: '14 Web Games · PvP',
+    deployment: 'hosted',
   },
   {
     id: 'idwick',
     name: 'idwick',
     url: 'https://idwick.nvclab.com',
+    docsUrl: 'https://docs.nvclab.com/idwick/0.8.0/overview',
+    repoUrl: 'https://github.com/NvcLab/idwick',
     displayHost: 'idwick.nvclab.com',
     avatar: '/brand/idwick.svg',
-    accent: 'amber',
-    status: 'wip',
+    status: 'pre1',
+    version: 'v0.8.0',
+    runtime: 'Rust · ~18 MB RAM',
+    deployment: 'self-hosted',
+  },
+  {
+    id: 'docs',
+    name: 'NvcLab Docs',
+    url: 'https://docs.nvclab.com',
+    repoUrl: 'https://github.com/NvcLab/nvclab-docs',
+    displayHost: 'docs.nvclab.com',
+    avatar: '/brand/nvclab.svg',
+    status: 'live',
+    version: 'Multi-project',
+    runtime: 'Astro · llms.txt',
+    deployment: 'hosted',
   },
 ];
 
@@ -62,27 +97,44 @@ export const OPEN_SOURCE_REPOS: OpenSourceRepoMeta[] = [
     name: 'idwick',
     fullName: 'NvcLab/idwick',
     url: 'https://github.com/NvcLab/idwick',
-    tags: ['Rust', 'OIDC', 'Headless', 'MPL-2.0'],
+    cloneUrl: 'git clone https://github.com/NvcLab/idwick.git',
+    license: 'MPL-2.0',
+    tags: ['Rust', 'OIDC', 'Self-hosted'],
+  },
+  {
+    key: 'nvclab-docs',
+    name: 'nvclab-docs',
+    fullName: 'NvcLab/nvclab-docs',
+    url: 'https://github.com/NvcLab/nvclab-docs',
+    cloneUrl: 'git clone https://github.com/NvcLab/nvclab-docs.git',
+    license: 'MIT',
+    tags: ['Astro', 'Docs', 'llms.txt'],
   },
   {
     key: 'nvclab-issues',
     name: 'nvclab-issues',
     fullName: 'NvcLab/nvclab-issues',
     url: 'https://github.com/NvcLab/nvclab-issues',
-    tags: ['Roadmap', 'Feedback', 'Community'],
+    cloneUrl: 'git clone https://github.com/NvcLab/nvclab-issues.git',
+    license: 'Public',
+    tags: ['Tracker', 'Roadmap'],
   },
   {
     key: 'nvclab-web',
     name: 'nvclab-web',
     fullName: 'NvcLab/nvclab-web',
     url: 'https://github.com/NvcLab/nvclab-web',
-    tags: ['React', 'TypeScript', 'shadcn/ui'],
+    cloneUrl: 'git clone https://github.com/NvcLab/nvclab-web.git',
+    license: 'MIT',
+    tags: ['React', 'TypeScript', 'Go'],
   },
   {
     key: 'docker-skills',
     name: 'docker-skills',
     fullName: 'NvcLab/docker-skills',
     url: 'https://github.com/NvcLab/docker-skills',
-    tags: ['Docker', 'Guides', 'Open Source'],
+    cloneUrl: 'git clone https://github.com/NvcLab/docker-skills.git',
+    license: 'MIT',
+    tags: ['Docker', 'BuildKit'],
   },
 ];

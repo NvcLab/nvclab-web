@@ -1,6 +1,8 @@
-import { Activity, ArrowUpRight, Globe, Terminal } from 'lucide-react';
-import { motion } from 'motion/react';
+import { Activity, ArrowUpRight, Globe, Menu, X } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link, NavLink } from 'react-router-dom';
+import { EXTERNAL_LINKS } from '@/data/nvclab';
 import {
   normalizeLanguage,
   setAppLanguage,
@@ -8,74 +10,101 @@ import {
 } from '@/i18n';
 import { cn } from '@/lib/utils';
 
+const NAV_ITEMS = [
+  { to: '/', key: 'home', end: true },
+  { to: '/products', key: 'products', end: false },
+  { to: '/open-source', key: 'openSource', end: false },
+  { to: '/principles', key: 'principles', end: false },
+] as const;
+
 export function Navbar() {
   const { t, i18n } = useTranslation();
+  const [mobileOpen, setMobileOpen] = useState(false);
   const currentLang = normalizeLanguage(i18n.resolvedLanguage);
 
   return (
-    <header className="sticky top-0 z-40 px-4 pt-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-emerald-500 focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-zinc-950 focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:outline-none"
       >
         {t('nav.skipToContent')}
       </a>
 
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl border border-white/[0.08] bg-background/75 px-3.5 shadow-[0_8px_30px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl sm:px-4">
-        <a
-          href="#"
-          className="group inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          translate="no"
-        >
-          <span className="flex size-8 items-center justify-center overflow-hidden rounded-lg border border-white/15 bg-[#101012] shadow-sm transition-colors group-hover:border-emerald-400/60">
-            <img
-              src="/brand/nvclab.svg"
-              alt="NvcLab"
-              width={32}
-              height={32}
-              className="size-full object-cover"
-            />
-          </span>
-          <span className="text-[15px] font-semibold tracking-tight text-foreground">
-            NvcLab
-          </span>
-        </a>
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-6">
+          <Link
+            to="/"
+            onClick={() => setMobileOpen(false)}
+            className="inline-flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            translate="no"
+          >
+            <span className="flex size-7 items-center justify-center overflow-hidden rounded-md border border-border bg-card">
+              <img
+                src="/brand/nvclab.svg"
+                alt=""
+                aria-hidden="true"
+                width={28}
+                height={28}
+                className="size-full object-cover"
+              />
+            </span>
+            <span className="text-base font-semibold tracking-tight text-foreground">
+              NvcLab
+            </span>
+          </Link>
 
-        <nav
-          aria-label={t('nav.primaryLabel')}
-          className="hidden items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.02] p-1 md:flex"
-        >
-          <a
-            href="#products"
-            className="rounded-full px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          <nav
+            aria-label={t('nav.primaryLabel')}
+            className="hidden items-center gap-1 md:flex"
           >
-            {t('nav.products')}
-          </a>
-          <a
-            href="#open-source"
-            className="rounded-full px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {t('nav.openSource')}
-          </a>
-          <a
-            href="https://status.nvclab.com"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-emerald-500/10 hover:text-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <Activity className="size-3.5 text-emerald-400" aria-hidden="true" />
-            {t('nav.status')}
-          </a>
-        </nav>
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  cn(
+                    'rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    isActive
+                      ? 'bg-secondary text-foreground'
+                      : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
+                  )
+                }
+              >
+                {t(`nav.${item.key}`)}
+              </NavLink>
+            ))}
+            <a
+              href={EXTERNAL_LINKS.docs}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span>{t('nav.docs')}</span>
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </nav>
+        </div>
 
         <div className="flex items-center gap-2">
+          <a
+            href={EXTERNAL_LINKS.status}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:border-emerald-500/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
+          >
+            <Activity className="size-3.5 text-emerald-400" aria-hidden="true" />
+            <span>{t('nav.status')}</span>
+          </a>
+
           <div
             role="group"
             aria-label={t('nav.languageLabel')}
-            className="relative inline-flex items-center rounded-xl border border-white/[0.08] bg-white/[0.03] p-0.5"
+            className="inline-flex items-center gap-0.5 rounded-md border border-border bg-card p-0.5"
             translate="no"
           >
-            <Globe className="ml-1.5 mr-1 size-3.5 text-muted-foreground" aria-hidden="true" />
+            <Globe className="ms-1.5 me-1 size-3.5 text-muted-foreground" aria-hidden="true" />
             {SUPPORTED_LANGUAGES.map((lng) => {
               const active = currentLang === lng;
               return (
@@ -85,37 +114,81 @@ export function Navbar() {
                   onClick={() => setAppLanguage(lng)}
                   aria-pressed={active}
                   className={cn(
-                    'relative rounded-lg px-2 py-1 font-mono text-xs font-medium uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    active ? 'text-zinc-950' : 'text-muted-foreground hover:text-foreground',
+                    'rounded px-2 py-1 font-mono text-xs font-medium uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    active
+                      ? 'bg-primary text-primary-foreground'
+                      : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="nvclab-lang-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 36 }}
-                      className="absolute inset-0 rounded-lg bg-emerald-400 shadow-[0_0_16px_rgba(52,211,153,0.35)]"
-                    />
-                  )}
-                  <span className="relative z-10">{lng}</span>
+                  {lng}
                 </button>
               );
             })}
           </div>
 
-          <a
-            href="https://github.com/NVCLab"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-white/[0.09] bg-white/[0.03] px-3 text-xs font-medium text-foreground transition-colors hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            aria-label={mobileOpen ? t('nav.menuClose') : t('nav.menuOpen')}
+            className="inline-flex size-9 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
           >
-            <Terminal className="size-3.5 text-emerald-400" aria-hidden="true" />
-            <span className="hidden sm:inline" translate="no">
-              GitHub
-            </span>
-            <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
-          </a>
+            {mobileOpen ? (
+              <X className="size-4" aria-hidden="true" />
+            ) : (
+              <Menu className="size-4" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
+
+      {mobileOpen && (
+        <nav
+          id="mobile-nav"
+          aria-label={t('nav.primaryLabel')}
+          className="border-t border-border bg-background px-4 py-3 md:hidden"
+        >
+          <div className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  cn(
+                    'rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                    isActive
+                      ? 'bg-secondary text-foreground'
+                      : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
+                  )
+                }
+              >
+                {t(`nav.${item.key}`)}
+              </NavLink>
+            ))}
+            <a
+              href={EXTERNAL_LINKS.docs}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+            >
+              <span>{t('nav.docs')}</span>
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={EXTERNAL_LINKS.status}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+            >
+              <span>{t('nav.status')}</span>
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

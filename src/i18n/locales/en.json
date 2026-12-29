@@ -1,117 +1,168 @@
 {
   "meta": {
     "title": "NvcLab — Independent Product Lab",
-    "description": "Self-hosted identity software, browser games, and Telegram tools built with no ads or trackers."
+    "description": "Self-hosted identity software, browser games, documentation, and Telegram tools built with no ads or trackers."
+  },
+  "common": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy unavailable",
+    "resetFilters": "Reset filters",
+    "openExternal": "Open",
+    "docs": "Docs",
+    "source": "Source",
+    "all": "All"
   },
   "nav": {
     "skipToContent": "Skip to main content",
     "primaryLabel": "Primary navigation",
+    "home": "Overview",
     "products": "Products",
     "openSource": "Open Source",
+    "principles": "Principles",
+    "docs": "Docs",
     "status": "Status",
-    "languageLabel": "Switch language"
+    "languageLabel": "Switch language",
+    "menuOpen": "Open navigation menu",
+    "menuClose": "Close navigation menu"
   },
-  "hero": {
+  "home": {
     "statusPill": "All NvcLab services operational",
-    "title": "Web apps, games, and self-hosted tools.",
-    "subtitle": "builds and runs browser games, Telegram support tools, and self-hosted OIDC software. No ads, no trackers, no third-party analytics.",
-    "ctaProducts": "Products",
-    "ctaOpenSource": "GitHub",
-    "panel": {
-      "header": "nvclab.com · services",
+    "title": "Independent web apps, games, and self-hosted software.",
+    "subtitle": "builds and operates browser games, Telegram support tooling, and a self-hosted OIDC provider in Rust. Zero ads, zero behavioral trackers.",
+    "ctaProducts": "Browse products",
+    "ctaDocs": "Documentation",
+    "ctaGithub": "GitHub",
+    "registry": {
+      "header": "nvclab.com · service registry",
       "status": "Operational",
-      "hubsupportsValue": "Live · Telegram",
-      "gamehubValue": "Live · 14 games",
-      "idwickValue": "v0.8.0 · ~18 MB RAM",
-      "adsLabel": "Ads & trackers",
-      "adsValue": "0",
-      "monitoringLabel": "Status checks",
-      "monitoringValue": "status.nvclab.com"
-    }
+      "colService": "Service",
+      "colHost": "Endpoint",
+      "colRuntime": "Runtime",
+      "colStatus": "Status",
+      "viewAll": "Full product specifications"
+    },
+    "principlesTitle": "Operating principles",
+    "principlesLink": "Read full charter",
+    "reposTitle": "Public repositories",
+    "reposLink": "All repositories"
   },
   "products": {
     "eyebrow": "Products",
-    "title": "What we run",
-    "subtitle": "Hosted apps you can open in a browser or Telegram, plus open-source software you can run on your own server.",
+    "title": "Maintained services and software",
+    "subtitle": "Hosted applications ready in a browser or Telegram, plus self-hosted software you can run on your own VPS or homelab.",
+    "filterLabel": "Filter products by status",
+    "searchLabel": "Search products",
+    "searchPlaceholder": "Filter by name, host, or runtime...",
     "statusLive": "Live",
-    "statusWip": "v0.8.0 · WIP",
+    "statusPre1": "Pre-1.0",
+    "deploymentHosted": "Hosted",
+    "deploymentSelfHosted": "Self-hosted",
+    "specHost": "Host",
+    "specVersion": "Version",
+    "specRuntime": "Runtime",
+    "specModel": "Model",
     "launch": "Open {{name}}",
-    "widgets": {
-      "hsTicket1": "open · Telegram",
-      "hsTicket2": "replied · Mini App",
-      "ghRoom": "2/2 players · live",
-      "ghMeta": "14 games · PvP · Cloud saves · 0 ads"
-    },
+    "emptyTitle": "No matching products",
+    "emptyDescription": "No services match your current filter or search query.",
     "items": {
       "hubsupports": {
-        "category": "Telegram",
         "tagline": "Multi-tenant Telegram support platform",
-        "description": "Connects client Telegram bots, a live operator web dashboard, and a Telegram Mini App. Each team gets an isolated workspace for incoming tickets.",
+        "description": "Connects client Telegram bots, a live operator web dashboard, and a Telegram Mini App. Each team works in an isolated ticket workspace.",
         "highlights": [
-          "Routes client messages directly inside Telegram",
+          "Ticket routing directly inside Telegram",
           "Real-time web dashboard for support operators",
           "Runs inside Telegram as a Mini App",
           "Isolated workspaces per team"
         ]
       },
       "gamehub": {
-        "category": "Browser games",
-        "tagline": "Ad-free browser games",
-        "description": "14 games that start directly in the browser with real-time PvP rooms and cloud saves. Works on desktop and mobile with no ads.",
+        "tagline": "Ad-free browser games with PvP and cloud saves",
+        "description": "14 browser games with real-time multiplayer rooms and synced saves across desktop and mobile. No ad scripts and no install step.",
         "highlights": [
-          "14 browser games with no ads or install step",
-          "Real-time PvP rooms with friends",
+          "14 browser games with zero ads",
+          "Real-time PvP rooms with shareable codes",
           "Cloud saves synced across devices",
-          "Works on desktop and mobile browsers"
+          "Desktop and mobile browser support"
         ]
       },
       "idwick": {
-        "category": "Self-hosted OIDC",
-        "tagline": "OIDC Identity Provider in Rust (~18 MB RAM)",
-        "description": "Self-hosted OpenID Connect 1.0 and OAuth 2.1 provider for VPS and homelab setups. Runs in one Rust binary with no Node.js runtime, no custom cryptography, and an optional built-in UI.",
+        "tagline": "Self-hosted OIDC Identity Provider in Rust",
+        "description": "OpenID Connect 1.0 and OAuth 2.1 provider in a single Rust binary (~18 MB RAM). Supports PostgreSQL 16+ or single-file SQLite WAL, ForwardAuth, and an optional React UI.",
         "highlights": [
-          "Headless OpenAPI 3.1 API or built-in React UI (SERVE_UI)",
-          "Ed25519 (EdDSA) JWKS with zero-downtime key rotation",
-          "Required PKCE S256 and refresh token reuse detection",
-          "Docker Compose stack with isolated DB and no telemetry"
+          "Headless OpenAPI 3.1 API or bundled UI (SERVE_UI)",
+          "Ed25519 JWKS and zero-downtime KEK rotation",
+          "Mandatory PKCE S256 and refresh token reuse detection",
+          "Zero telemetry, Docker Compose or single-container SQLite"
+        ]
+      },
+      "docs": {
+        "tagline": "Versioned multi-project documentation portal",
+        "description": "Unified docs-as-code portal for NvcLab projects with per-version URLs, full-text search, and machine-readable llms.txt exports.",
+        "highlights": [
+          "Versioned routes per project (/idwick/0.8.0/...)",
+          "Markdown source stored directly in GitHub",
+          "Static build with llms.txt and raw .md endpoints",
+          "Consistent structure across all NvcLab tools"
         ]
       }
     }
   },
   "principles": {
+    "eyebrow": "Principles",
+    "title": "How NvcLab builds and operates software",
+    "subtitle": "Concrete operational defaults applied across every hosted app and open-source release.",
     "noAds": {
       "title": "No ads or trackers",
-      "description": "No ad networks, no third-party behavioral analytics, and no paywalled basics."
+      "description": "No ad networks, no third-party behavioral analytics, and no dark-pattern paywalls."
     },
     "selfHost": {
       "title": "Hosted or self-hosted",
       "description": "Use our hosted apps directly or deploy idwick on your own VPS or homelab."
     },
     "openSource": {
-      "title": "Open source where it matters",
-      "description": "Core infrastructure, websites, and public issue tracking live on GitHub."
+      "title": "Open source and public tracker",
+      "description": "Core infrastructure, websites, documentation, and issue tracking live on GitHub."
     },
     "uptime": {
-      "title": "Public uptime checks",
-      "description": "Live health monitoring for all services at status.nvclab.com."
-    }
+      "title": "Public uptime monitoring",
+      "description": "Continuous external health checks for all services published at status.nvclab.com."
+    },
+    "securityTitle": "Security and reporting",
+    "securityBody": "Report vulnerabilities privately through the GitHub Security Advisory flow defined in SECURITY.md. Public bugs and feature requests are tracked in NvcLab/nvclab-issues.",
+    "securityPolicy": "Read SECURITY.md",
+    "issueTracker": "Open issue tracker",
+    "statusPage": "View status page"
   },
   "openSource": {
     "eyebrow": "Open Source",
     "title": "Public repositories",
-    "subtitle": "Source code, issue tracking, and container guides published under NvcLab.",
-    "viewAll": "All on GitHub",
-    "inspect": "Open repository",
+    "subtitle": "Source code, documentation, container patterns, and public issue tracking under github.com/NvcLab.",
+    "filterLabel": "Filter repositories by tag",
+    "viewAll": "View organization on GitHub",
+    "cloneLabel": "Copy clone command for {{name}}",
+    "licenseLabel": "License",
+    "emptyTitle": "No repositories match this tag",
+    "emptyDescription": "Reset the tag filter to view all public repositories.",
     "items": {
-      "idwick": "Self-hosted OIDC Identity Provider in Rust (~18 MB RAM) with Passkeys, Magic Links, 2FA, ForwardAuth, optional UI, and Python/TS SDKs.",
+      "idwick": "Self-hosted OIDC Identity Provider in Rust (~18 MB RAM) with Passkeys, Magic Links, 2FA, ForwardAuth, SQLite WAL mode, and TS/Python/Rust SDKs.",
+      "nvclab-docs": "Unified versioned documentation portal for NvcLab projects built with Astro and Markdown, with llms.txt support.",
       "nvclab-issues": "Public issue tracker for bug reports, feature requests, and GameHub game ideas across NvcLab projects.",
-      "nvclab-web": "Source code for nvclab.com built with React, TypeScript, and a static Go server.",
-      "docker-skills": "Guides and patterns for writing Dockerfiles, BuildKit caching, and multi-stage builds."
+      "nvclab-web": "Source code for nvclab.com built with React, TypeScript, and a distroless static Go server.",
+      "docker-skills": "Guides and patterns for Dockerfiles, BuildKit caching, secrets hygiene, and multi-stage builds."
     }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "description": "The requested path does not exist on nvclab.com.",
+    "backHome": "Return to overview"
   },
   "footer": {
     "tagline": "Independent lab building web apps, Telegram tools, and self-hosted software.",
     "status": "Status",
-    "supportBot": "Support Bot"
+    "docs": "Docs",
+    "supportBot": "Support Bot",
+    "issues": "Issues"
   }
 }
