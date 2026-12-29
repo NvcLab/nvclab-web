@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.19
 # check=error=true
 
-FROM --platform=$BUILDPLATFORM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS frontend-build
+FROM --platform=$BUILDPLATFORM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS frontend-build
 WORKDIR /src
 ENV NPM_CONFIG_AUDIT=false \
     NPM_CONFIG_FUND=false \
