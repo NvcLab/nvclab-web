@@ -36,7 +36,7 @@ export const EXTERNAL_LINKS = {
   issues: 'https://github.com/NvcLab/nvclab-issues',
   status: 'https://status.nvclab.com',
   docs: 'https://docs.nvclab.com',
-  idwickDocs: 'https://docs.nvclab.com/idwick/0.8.0/overview',
+  idwickDocs: 'https://docs.nvclab.com/idwick',
   supportBot: 'https://t.me/HubSupportsBot',
   security: 'https://github.com/NvcLab/nvclab-web/blob/main/SECURITY.md',
 } as const;
@@ -68,7 +68,7 @@ export const LIVE_PRODUCTS: ProductMeta[] = [
     id: 'idwick',
     name: 'idwick',
     url: 'https://idwick.nvclab.com',
-    docsUrl: 'https://docs.nvclab.com/idwick/0.8.0/overview',
+    docsUrl: 'https://docs.nvclab.com/idwick',
     repoUrl: 'https://github.com/NvcLab/idwick',
     displayHost: 'idwick.nvclab.com',
     avatar: '/brand/idwick.svg',
