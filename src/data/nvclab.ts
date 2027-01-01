@@ -73,7 +73,7 @@ export const LIVE_PRODUCTS: ProductMeta[] = [
     displayHost: 'idwick.nvclab.com',
     avatar: '/brand/idwick.svg',
     status: 'pre1',
-    version: 'v0.8.0',
+    version: 'v0.9.0',
     runtime: 'Rust · ~18 MB RAM',
     deployment: 'self-hosted',
   },

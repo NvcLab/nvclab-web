@@ -88,19 +88,19 @@
       },
       "idwick": {
         "tagline": "Self-hosted OIDC Identity Provider на Rust",
-        "description": "Провайдер OpenID Connect 1.0 и OAuth 2.1 в одном Rust-бинарнике (~18 МБ RAM). Поддерживает PostgreSQL 16+ или однофайловый SQLite WAL, ForwardAuth и опциональный React UI.",
+        "description": "Провайдер OpenID Connect 1.0 и OAuth 2.1 в одном Rust-бинарнике (~18 МБ RAM). Поддерживает PostgreSQL 16+ или однофайловый SQLite WAL, MCP OAuth 2.1 и Gateway, scoped PAT, ForwardAuth и опциональный React UI.",
         "highlights": [
-          "Headless OpenAPI 3.1 API или встроенный UI (SERVE_UI)",
-          "Ed25519 JWKS и ротация KEK без простоя",
-          "Обязательный PKCE S256 и детект повтора refresh-токенов",
-          "Без телеметрии, Docker Compose или один контейнер SQLite"
+          "OAuth 2.1 (PAR, PKCE S256), scoped PAT и детект повтора refresh-токенов",
+          "MCP OAuth 2.1, защищённый DCR и опциональный Unified MCP Gateway с RBAC на уровне инструментов",
+          "Ed25519 JWKS, ротация KEK без простоя и интерактивный CLI (init / doctor)",
+          "Headless OpenAPI 3.1 API или встроенный UI, без телеметрии, Postgres или SQLite WAL"
         ]
       },
       "docs": {
         "tagline": "Единый портал версионированной документации",
         "description": "Документация как код для проектов NvcLab: маршруты по версиям, поиск и машиночитаемые выгрузки llms.txt для ИИ-агентов.",
         "highlights": [
-          "Версионированные пути (/idwick/0.8.0/...)",
+          "Версионированные пути (/idwick/0.9.0/...)",
           "Исходники в Markdown напрямую в GitHub",
           "Статическая сборка с llms.txt и сырыми .md",
           "Единая структура для всех проектов NvcLab"
@@ -145,7 +145,7 @@
     "emptyTitle": "Нет репозиториев с таким тегом",
     "emptyDescription": "Сбросьте фильтр, чтобы увидеть все публичные репозитории.",
     "items": {
-      "idwick": "Self-hosted OIDC Identity Provider на Rust (~18 МБ RAM) с Passkeys, Magic Links, 2FA, ForwardAuth, режимом SQLite WAL и SDK для TS/Python/Rust.",
+      "idwick": "Self-hosted OIDC и OAuth 2.1 Identity Provider на Rust (~18 МБ RAM) с Passkeys, 2FA, scoped PAT, MCP OAuth и Gateway, ForwardAuth, SQLite WAL, CLI и SDK для TS/Python/Rust.",
       "nvclab-docs": "Единый портал версионированной документации проектов NvcLab на Astro и Markdown с поддержкой llms.txt.",
       "nvclab-issues": "Публичный трекер для баг-репортов, предложений и идей игр для проектов NvcLab.",
       "nvclab-web": "Исходный код nvclab.com на React, TypeScript и статическом distroless Go-сервере.",
