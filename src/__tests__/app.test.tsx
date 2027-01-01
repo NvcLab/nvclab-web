@@ -44,7 +44,7 @@ describe('nvclab-web application', () => {
     );
     await user.click(screen.getByRole('button', { name: 'Self-hosted' }));
     expect(screen.getByRole('heading', { name: 'idwick' })).toBeInTheDocument();
-    expect(screen.getByText('v1.0.0')).toBeInTheDocument();
+    expect(screen.getByText('v1.1.0')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'GameHub' })).not.toBeInTheDocument();
 
     const search = screen.getByRole('searchbox');

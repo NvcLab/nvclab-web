@@ -99,7 +99,7 @@
         "tagline": "Versioned multi-project documentation portal",
         "description": "Unified docs-as-code portal for NvcLab projects with per-version URLs, full-text search, and machine-readable llms.txt exports.",
         "highlights": [
-          "Versioned routes per project (/idwick/1.0.0/...)",
+          "Versioned routes per project (/idwick/1.1.0/...)",
           "Markdown source stored directly in GitHub",
           "Static build with llms.txt and raw .md endpoints",
           "Consistent structure across all NvcLab tools"
