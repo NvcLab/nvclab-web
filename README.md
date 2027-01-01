@@ -23,7 +23,7 @@ Open-source homepage for **NvcLab**, an independent lab building ad-free web app
 | :--- | :---: | :--- | :--- |
 | **HubSupports** | Live | Multi-tenant Telegram support platform with bots, operator dashboard, and Mini App | [hs.nvclab.com](https://hs.nvclab.com/miniapp/) |
 | **GameHub** | Live | Ad-free browser gaming platform with 14 games, real-time PvP, and cloud saves | [gamehub.nvclab.com](https://gamehub.nvclab.com) |
-| **idwick** | `v0.x WIP` | Self-hosted OpenID Connect (OIDC) Identity Provider written in Rust | [idwick.nvclab.com](https://idwick.nvclab.com) |
+| **idwick** | Live (`v1.0.0`) | Self-hosted OpenID Connect (OIDC) Identity Provider written in Rust | [idwick.nvclab.com](https://idwick.nvclab.com) |
 
 ## Stack
 

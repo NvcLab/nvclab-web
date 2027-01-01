@@ -35,15 +35,16 @@ describe('nvclab-web application', () => {
     expect(results).toHaveNoViolations();
   });
 
-  it('navigates to /products, filters by status and search, and renders empty state', async () => {
+  it('navigates to /products, filters by deployment model and search, and renders empty state', async () => {
     const user = userEvent.setup();
     renderRoute('/products');
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       /Maintained services/i,
     );
-    await user.click(screen.getByRole('button', { name: 'Pre-1.0' }));
+    await user.click(screen.getByRole('button', { name: 'Self-hosted' }));
     expect(screen.getByRole('heading', { name: 'idwick' })).toBeInTheDocument();
+    expect(screen.getByText('v1.0.0')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'GameHub' })).not.toBeInTheDocument();
 
     const search = screen.getByRole('searchbox');

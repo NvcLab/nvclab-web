@@ -51,11 +51,10 @@
     "eyebrow": "Products",
     "title": "Maintained services and software",
     "subtitle": "Hosted applications ready in a browser or Telegram, plus self-hosted software you can run on your own VPS or homelab.",
-    "filterLabel": "Filter products by status",
+    "filterLabel": "Filter products by deployment model",
     "searchLabel": "Search products",
     "searchPlaceholder": "Filter by name, host, or runtime...",
     "statusLive": "Live",
-    "statusPre1": "Pre-1.0",
     "deploymentHosted": "Hosted",
     "deploymentSelfHosted": "Self-hosted",
     "specHost": "Host",
@@ -100,7 +99,7 @@
         "tagline": "Versioned multi-project documentation portal",
         "description": "Unified docs-as-code portal for NvcLab projects with per-version URLs, full-text search, and machine-readable llms.txt exports.",
         "highlights": [
-          "Versioned routes per project (/idwick/0.9.0/...)",
+          "Versioned routes per project (/idwick/1.0.0/...)",
           "Markdown source stored directly in GitHub",
           "Static build with llms.txt and raw .md endpoints",
           "Consistent structure across all NvcLab tools"

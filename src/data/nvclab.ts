@@ -1,5 +1,6 @@
 export type ProductKey = 'hubsupports' | 'gamehub' | 'idwick' | 'docs';
-export type ProductStatus = 'live' | 'pre1';
+export type ProductStatus = 'live';
+export type ProductDeployment = 'hosted' | 'self-hosted';
 export type OpenSourceRepoKey =
   | 'idwick'
   | 'nvclab-docs'
@@ -18,7 +19,7 @@ export interface ProductMeta {
   status: ProductStatus;
   version: string;
   runtime: string;
-  deployment: 'hosted' | 'self-hosted';
+  deployment: ProductDeployment;
 }
 
 export interface OpenSourceRepoMeta {
@@ -72,8 +73,8 @@ export const LIVE_PRODUCTS: ProductMeta[] = [
     repoUrl: 'https://github.com/NvcLab/idwick',
     displayHost: 'idwick.nvclab.com',
     avatar: '/brand/idwick.svg',
-    status: 'pre1',
-    version: 'v0.9.0',
+    status: 'live',
+    version: 'v1.0.0',
     runtime: 'Rust · ~18 MB RAM',
     deployment: 'self-hosted',
   },

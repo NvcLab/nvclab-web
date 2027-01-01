@@ -1,20 +1,20 @@
 import { ArrowUpRight, BookOpen, Check, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LIVE_PRODUCTS, type ProductStatus } from '@/data/nvclab';
+import { LIVE_PRODUCTS, type ProductDeployment } from '@/data/nvclab';
 import { cn } from '@/lib/utils';
 
-type StatusFilter = 'all' | ProductStatus;
+type DeploymentFilter = 'all' | ProductDeployment;
 
 export function ProductsPage() {
   const { t } = useTranslation();
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [deploymentFilter, setDeploymentFilter] = useState<DeploymentFilter>('all');
   const [query, setQuery] = useState('');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return LIVE_PRODUCTS.filter((product) => {
-      if (statusFilter !== 'all' && product.status !== statusFilter) {
+      if (deploymentFilter !== 'all' && product.deployment !== deploymentFilter) {
         return false;
       }
       if (!q) return true;
@@ -30,10 +30,10 @@ export function ProductsPage() {
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [query, statusFilter, t]);
+  }, [query, deploymentFilter, t]);
 
   const resetFilters = () => {
-    setStatusFilter('all');
+    setDeploymentFilter('all');
     setQuery('');
   };
 
@@ -59,17 +59,17 @@ export function ProductsPage() {
           {(
             [
               { id: 'all', label: t('common.all') },
-              { id: 'live', label: t('products.statusLive') },
-              { id: 'pre1', label: t('products.statusPre1') },
+              { id: 'hosted', label: t('products.deploymentHosted') },
+              { id: 'self-hosted', label: t('products.deploymentSelfHosted') },
             ] as const
           ).map((item) => {
-            const active = statusFilter === item.id;
+            const active = deploymentFilter === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setStatusFilter(item.id)}
+                onClick={() => setDeploymentFilter(item.id)}
                 className={cn(
                   'rounded-md border px-3 py-1.5 font-mono text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   active
@@ -158,24 +158,12 @@ export function ProductsPage() {
                       </div>
                     </div>
 
-                    <span
-                      className={cn(
-                        'inline-flex shrink-0 items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-xs tabular-nums',
-                        product.status === 'live'
-                          ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300'
-                          : 'border-amber-500/35 bg-amber-500/10 text-amber-300',
-                      )}
-                    >
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs text-emerald-300 tabular-nums">
                       <span
-                        className={cn(
-                          'size-1.5 rounded-full',
-                          product.status === 'live' ? 'bg-emerald-400' : 'bg-amber-400',
-                        )}
+                        className="size-1.5 rounded-full bg-emerald-400"
                         aria-hidden="true"
                       />
-                      {product.status === 'live'
-                        ? t('products.statusLive')
-                        : t('products.statusPre1')}
+                      {t('products.statusLive')}
                     </span>
                   </div>
 

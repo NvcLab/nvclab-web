@@ -2,7 +2,6 @@ import { Activity, ArrowRight, ArrowUpRight, BookOpen, FolderGit2, Terminal } fr
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { EXTERNAL_LINKS, LIVE_PRODUCTS, OPEN_SOURCE_REPOS } from '@/data/nvclab';
-import { cn } from '@/lib/utils';
 
 const PRINCIPLE_KEYS = ['noAds', 'selfHost', 'openSource', 'uptime'] as const;
 
@@ -136,24 +135,12 @@ export function HomePage() {
                       {product.runtime}
                     </td>
                     <td className="px-4 py-3 text-end">
-                      <span
-                        className={cn(
-                          'inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-xs tabular-nums',
-                          product.status === 'live'
-                            ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300'
-                            : 'border-amber-500/35 bg-amber-500/10 text-amber-300',
-                        )}
-                      >
+                      <span className="inline-flex items-center gap-1.5 rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs text-emerald-300 tabular-nums">
                         <span
-                          className={cn(
-                            'size-1.5 rounded-full',
-                            product.status === 'live' ? 'bg-emerald-400' : 'bg-amber-400',
-                          )}
+                          className="size-1.5 rounded-full bg-emerald-400"
                           aria-hidden="true"
                         />
-                        {product.status === 'live'
-                          ? t('products.statusLive')
-                          : product.version}
+                        {t('products.statusLive')}
                       </span>
                     </td>
                   </tr>
